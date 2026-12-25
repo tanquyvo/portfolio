@@ -9,10 +9,10 @@ const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)
 const canHover = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
 let lenis = null;
 
-// Smooth scrolling, synchronized with ScrollTrigger.
+// Smooth scrolling synchronized with ScrollTrigger.
 if (!prefersReducedMotion) {
   lenis = new Lenis({
-    duration: 1.08,
+    duration: 1.05,
     smoothWheel: true,
     wheelMultiplier: 0.92,
     touchMultiplier: 1.08,
@@ -47,9 +47,9 @@ menuClose?.addEventListener('click', closeMobileMenu);
 function scrollToTarget(target) {
   if (!target) return;
   closeMobileMenu();
-  const offset = target.id === 'home' ? 0 : -92;
+  const offset = target.id === 'home' ? 0 : -90;
   if (lenis) {
-    lenis.scrollTo(target, { offset, duration: 1.12, lock: false });
+    lenis.scrollTo(target, { offset, duration: 1.05, lock: false });
   } else {
     target.scrollIntoView({ behavior: prefersReducedMotion ? 'auto' : 'smooth', block: 'start' });
   }
@@ -70,7 +70,8 @@ document.querySelectorAll('a[href^="#"]').forEach((link) => {
 const progressFill = document.querySelector('#scroll-progress-fill');
 const navLinks = [...document.querySelectorAll('.desktop-nav .nav-link')];
 const sections = ['home', 'about', 'education', 'toolkit', 'experience', 'works', 'contact']
-  .map((id) => document.getElementById(id)).filter(Boolean);
+  .map((id) => document.getElementById(id))
+  .filter(Boolean);
 
 function updateProgress() {
   const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
@@ -95,7 +96,7 @@ if ('IntersectionObserver' in window) {
   sections.forEach((section) => sectionObserver.observe(section));
 }
 
-// Reusable in-page carousels: journey photos and project preview slides.
+// Reusable in-page carousels.
 document.querySelectorAll('[data-carousel]').forEach((carousel) => {
   const track = carousel.querySelector('.carousel-track');
   const slides = [...carousel.querySelectorAll('.carousel-slide')];
@@ -140,15 +141,120 @@ document.querySelectorAll('[data-carousel]').forEach((carousel) => {
   }, { passive: true });
 });
 
-// Full-screen carousel modal for the original proposal/outcome slide decks.
+// Progressive Disclosure: Story Modal.
+const storyMap = {
+  bigcamp: {
+    kicker: 'Agency Experience · Sep – Dec 2026',
+    title: 'BigCamp Creative Agency',
+    blocks: [
+      { heading: 'The Role', text: 'BigCamp is a full-service creative agency covering branding, POSM, packaging, OOH, and campaigns. As Account Intern on Nestlé workstreams, I sat between client requests and our Design team — turning feedback into clear briefs and keeping timelines intact.' },
+      { heading: 'Contribution & Impact', list: ['Managed 7–8 major deliverables and 10–12 supporting tasks for MILO Sandwich.', 'Coordinated 5–6 creative adaptation requests for OREO Ice Cream.', 'Handled 8–10 Key Visual adaptation deliverables for Swiss Camp (Nestlé NAN).', 'Tracked content calendars, publishing schedules, and QC reviews for brand consistency.'] },
+      { heading: 'What I Took Away', text: 'Good coordination is about shared clarity: making sure everyone knows what needs to happen, who owns it, and when the next handoff is ready.' }
+    ]
+  },
+  'cmo-2026': {
+    kicker: 'Margroup · 2026',
+    title: 'CMO Think And Action 2026',
+    blocks: [
+      { heading: 'The Context', text: 'With 11+ years of history, CMO Think And Action is one of Southern Vietnam’s largest marketing competitions. Delivering it meant balancing parallel workstreams, speakers, and sponsors around one shared timeline.' },
+      { heading: 'Contribution & Impact', list: ['Led 34 team members across event development and on-site execution.', 'Reached 4,000+ people across digital and offline touchpoints, welcoming 1,700+ attendees with an 80% satisfaction rate.', 'Managed end-to-end programme milestones, speaker briefs, training sessions, and sponsor/participant gift strategies.'] },
+      { heading: 'What I Learned', text: 'Making decisions under pressure without losing sight of the bigger picture — seeing how each small task shapes the whole attendee experience.' }
+    ]
+  },
+  'kpsnd-2025': {
+    kicker: 'Margroup · 2025',
+    title: 'Kham Pha Su Nang Dong 2025',
+    blocks: [
+      { heading: 'The Context', text: 'A large-scale freshman orientation programme designed to bring campus information, energy, and belonging together for incoming UEH students.' },
+      { heading: 'Contribution & Impact', list: ['Led 29 team members from planning through execution.', 'Welcomed 1,700+ incoming freshmen — roughly 70% attendance growth over the previous year.', 'Managed the end-to-end timeline, external collaborators, and programme storytelling.'] },
+      { heading: 'What I Learned', text: 'Plan from the participant’s point of view: what they notice first, how they move between touchpoints, and what sticks with them after the day ends.' }
+    ]
+  },
+  'cmo-2025': {
+    kicker: 'Margroup · 2025',
+    title: 'CMO Think And Action 2025',
+    blocks: [
+      { heading: 'The Context', text: 'My first time behind the scenes of a major marketing competition, supporting preparation and on-site delivery from registration to Gala Night.' },
+      { heading: 'Contribution & Impact', list: ['Led a 6-person logistics subteam for smooth prep and on-site operations.', 'Supported registration (3,000+ registrations) and Gala Night execution (990+ attendees).', 'Designed and delivered gift sets for finalists, sponsors, and attending students.'] },
+      { heading: 'What I Learned', text: 'Balancing my own workload with a shared timeline and turning creative concepts into tangible details people can hold and remember.' }
+    ]
+  },
+  'project-koko': {
+    kicker: 'Heading For The Future · Business Management',
+    title: 'Koko Krunch Strawberry',
+    blocks: [
+      { heading: 'The Challenge', text: 'Turn a new flavour opportunity in Ready-To-Eat Cereal into a coordinated launch across Marketing, Sales, HR, Supply Chain, and Finance inside a VND 3B budget.' },
+      { heading: 'My Role & Contribution', text: 'As Team Leader, I drove category & consumer research, segmentation, insight development, Big Idea & Key Message, and cross-functional alignment.' },
+      { heading: 'What I Learned', text: 'A real go-to-market plan isn’t five separate department decks — it’s one shared operating picture where every function knows its role and timing.' }
+    ]
+  },
+  'project-huda': {
+    kicker: 'Heading For The Future · Business Management',
+    title: 'Huda Ice Twist',
+    blocks: [
+      { heading: 'The Challenge', text: 'Reach young Lager drinkers (18–30), lower price-related hesitation, and drive first-sip trial for lemon-flavoured Huda Ice Twist within a VND 40B launch budget.' },
+      { heading: 'My Role & Contribution', text: 'As Team Leader, I led market research, defined the primary target audience, and synthesised findings into actionable consumer insights.' },
+      { heading: 'What I Learned', text: 'Fresh creative ideas only land when they answer a real hesitation — find the barrier behind the behaviour first.' }
+    ]
+  },
+  'project-scentie': {
+    kicker: 'E-Commerce · Business & Digital Development',
+    title: 'SCENTIE — Find your mood',
+    blocks: [
+      { heading: 'The Idea', text: 'A fragrance concept built around five moods — Focus, Energy, Calm, Date, and Fun — giving each mood its own identity inside one cohesive store.' },
+      { heading: 'My Role & Contribution', text: 'Worked across mood & product planning, combo pricing, packaging direction, financial planning, site architecture, and front-end build in HTML, CSS, and JS.' },
+      { heading: 'What I Learned', text: 'E-commerce works when every decision connects: naming, pricing, layout, and checkout should all make the next step feel obvious.' }
+    ]
+  },
+  'project-babe': {
+    kicker: 'Digital Creatory 2026 · IMC Planning',
+    title: 'Laboratorios BABÉ — STOP AKN',
+    blocks: [
+      { heading: 'The Challenge', text: 'Build top-of-mind awareness among 18–25s with oily, acne-prone skin and make Spanish dermo-cosmetic science feel approachable inside a VND 3B budget.' },
+      { heading: 'My Role & Contribution', text: 'Conducted market & consumer trend research, defined segmentation, crafted insights, Big Idea, and Key Message, and co-developed the 3-month IMC plan with Team ECOMMark.' },
+      { heading: 'What I Learned', text: 'Skincare communication works best when clinical credibility meets empathy — clear enough to trust, warm enough to relate to.' }
+    ]
+  }
+};
+
+const storyModal = document.querySelector('#story-modal');
+const storyModalKicker = document.querySelector('#story-modal-kicker');
+const storyModalTitle = document.querySelector('#story-modal-title');
+const storyModalBody = document.querySelector('#story-modal-body');
+
+function openStory(storyId) {
+  const story = storyMap[storyId];
+  if (!story || !storyModal) return;
+  storyModalKicker.textContent = story.kicker;
+  storyModalTitle.textContent = story.title;
+  storyModalBody.innerHTML = story.blocks.map((block) => {
+    const content = block.list
+      ? `<ul>${block.list.map((item) => `<li>${item}</li>`).join('')}</ul>`
+      : `<p>${block.text}</p>`;
+    return `<section class="story-block glass-surface"><h3>${block.heading}</h3>${content}</section>`;
+  }).join('');
+
+  if (!storyModal.open) storyModal.showModal();
+  const shell = storyModal.querySelector('.story-modal-shell');
+  if (shell && !prefersReducedMotion) {
+    gsap.fromTo(shell, { autoAlpha: 0, y: 24, scale: 0.96 }, { autoAlpha: 1, y: 0, scale: 1, duration: 0.34, ease: 'power3.out', clearProps: 'transform' });
+  }
+}
+function closeStory() { if (storyModal?.open) storyModal.close(); }
+
+document.querySelectorAll('[data-open-story]').forEach((btn) => btn.addEventListener('click', () => openStory(btn.dataset.openStory)));
+document.querySelectorAll('[data-close-story]').forEach((btn) => btn.addEventListener('click', closeStory));
+storyModal?.addEventListener('click', (event) => { if (event.target === storyModal) closeStory(); });
+
+// Full-screen carousel modal for slide decks.
 const deckMap = {
-  'outcome-cmo-2025': { title: 'CMO Think And Action 2025', kicker: 'EVENT OUTCOME / PERSONAL DESIGN', slides: mediaManifest.outcomes['cmo-2025'] },
-  'outcome-kpsnd-2025': { title: 'KHAM PHA SU NANG DONG 2025', kicker: 'EVENT OUTCOME / PERSONAL DESIGN', slides: mediaManifest.outcomes['kpsnd-2025'] },
-  'outcome-cmo-2026': { title: 'CMO Think And Action 2026', kicker: 'EVENT OUTCOME / PERSONAL DESIGN', slides: mediaManifest.outcomes['cmo-2026'] },
-  'project-koko': { title: 'Koko Krunch Strawberry', kicker: 'HEADING FOR THE FUTURE / BUSINESS MANAGEMENT', slides: mediaManifest.projects['koko-krunch'] },
-  'project-scentie': { title: 'SCENTIE — Find your mood', kicker: 'E-COMMERCE PROJECT / PROPOSAL DECK', slides: mediaManifest.projects['scentie-ecommerce'] },
-  'project-babe': { title: 'Digital Creatory 2026 — BABÉ', kicker: 'IMC CAMPAIGN / PROPOSAL DECK', slides: mediaManifest.projects['babe-digital-creatory'] },
-  'project-huda': { title: 'Huda Ice Twist', kicker: 'HEADING FOR THE FUTURE / CAMPAIGN PROPOSAL', slides: mediaManifest.projects['huda-ice-twist'] }
+  'outcome-cmo-2025': { title: 'CMO Think And Action 2025', kicker: 'Event Outcome / Personal Design', slides: mediaManifest.outcomes['cmo-2025'] },
+  'outcome-kpsnd-2025': { title: 'KHAM PHA SU NANG DONG 2025', kicker: 'Event Outcome / Personal Design', slides: mediaManifest.outcomes['kpsnd-2025'] },
+  'outcome-cmo-2026': { title: 'CMO Think And Action 2026', kicker: 'Event Outcome / Personal Design', slides: mediaManifest.outcomes['cmo-2026'] },
+  'project-koko': { title: 'Koko Krunch Strawberry', kicker: 'Heading For The Future / Business Management', slides: mediaManifest.projects['koko-krunch'] },
+  'project-scentie': { title: 'SCENTIE — Find your mood', kicker: 'E-Commerce Project / Proposal Deck', slides: mediaManifest.projects['scentie-ecommerce'] },
+  'project-babe': { title: 'Digital Creatory 2026 — BABÉ', kicker: 'IMC Campaign / Proposal Deck', slides: mediaManifest.projects['babe-digital-creatory'] },
+  'project-huda': { title: 'Huda Ice Twist', kicker: 'Heading For The Future / Campaign Proposal', slides: mediaManifest.projects['huda-ice-twist'] }
 };
 
 const deckModal = document.querySelector('#deck-modal');
@@ -197,13 +303,9 @@ function openDeck(deckId) {
   renderDeckSlide(0);
   if (!deckModal.open) deckModal.showModal();
   deckClosing = false;
-  document.body.classList.add('deck-open');
   const shell = deckModal.querySelector('.deck-modal-shell');
   if (shell && !prefersReducedMotion) {
-    gsap.fromTo(shell,
-      { autoAlpha: 0, y: 28, scale: .94, rotateX: -2, transformPerspective: 1200 },
-      { autoAlpha: 1, y: 0, scale: 1, rotateX: 0, duration: .58, ease: 'back.out(1.25)', clearProps: 'transform' }
-    );
+    gsap.fromTo(shell, { autoAlpha: 0, y: 24, scale: 0.95 }, { autoAlpha: 1, y: 0, scale: 1, duration: 0.42, ease: 'back.out(1.2)', clearProps: 'transform' });
   }
 }
 
@@ -212,324 +314,279 @@ function closeDeck() {
   const shell = deckModal.querySelector('.deck-modal-shell');
   if (!prefersReducedMotion && shell) {
     deckClosing = true;
-    gsap.to(shell, {
-      autoAlpha: 0, y: 16, scale: .97, duration: .2, ease: 'power2.in',
-      onComplete: () => {
-        deckModal.close();
-        deckClosing = false;
-      }
-    });
+    gsap.to(shell, { autoAlpha: 0, y: 14, scale: 0.97, duration: 0.18, ease: 'power2.in', onComplete: () => { deckModal.close(); deckClosing = false; } });
   } else {
     deckModal.close();
   }
-  document.body.classList.remove('deck-open');
 }
 
-document.querySelectorAll('[data-open-deck]').forEach((button) => {
-  button.addEventListener('click', () => openDeck(button.dataset.openDeck));
-});
+document.querySelectorAll('[data-open-deck]').forEach((button) => button.addEventListener('click', () => openDeck(button.dataset.openDeck)));
 document.querySelectorAll('[data-close-deck]').forEach((button) => button.addEventListener('click', closeDeck));
 deckPrev?.addEventListener('click', () => renderDeckSlide(activeDeckIndex - 1));
 deckNext?.addEventListener('click', () => renderDeckSlide(activeDeckIndex + 1));
-deckModal?.addEventListener('click', (event) => {
-  if (event.target === deckModal) closeDeck();
-});
-deckModal?.addEventListener('close', () => { document.body.classList.remove('deck-open'); deckClosing = false; });
+deckModal?.addEventListener('click', (event) => { if (event.target === deckModal) closeDeck(); });
 document.addEventListener('keydown', (event) => {
   if (!deckModal?.open) return;
   if (event.key === 'ArrowLeft') renderDeckSlide(activeDeckIndex - 1);
   if (event.key === 'ArrowRight') renderDeckSlide(activeDeckIndex + 1);
 });
-let deckTouchStartX = 0;
-const deckViewer = document.querySelector('.deck-viewer');
-deckViewer?.addEventListener('touchstart', (event) => { deckTouchStartX = event.changedTouches[0].clientX; }, { passive: true });
-deckViewer?.addEventListener('touchend', (event) => {
-  const delta = event.changedTouches[0].clientX - deckTouchStartX;
-  if (Math.abs(delta) > 45) renderDeckSlide(activeDeckIndex + (delta < 0 ? 1 : -1));
-}, { passive: true });
 
-// ScrollTrigger storytelling: entrance, parallax and staggered narrative moments.
+// ==========================================================================
+// CINEMATIC SCROLLYTELLING, KINETIC TYPOGRAPHY & PARALLAX
+// ==========================================================================
 if (!prefersReducedMotion) {
-  document.documentElement.classList.add('js-ready');
+  // Cover initial entrance
+  gsap.from('.cover-kicker', { y: 16, autoAlpha: 0, duration: 0.6, delay: 0.08, ease: 'power2.out' });
+  gsap.from('.cover-title span', { y: 48, rotate: -2, autoAlpha: 0, duration: 0.85, stagger: 0.12, delay: 0.14, ease: 'power3.out' });
+  gsap.from('.cover-welcome, .scroll-invite', { y: 20, autoAlpha: 0, duration: 0.68, stagger: 0.1, delay: 0.36, ease: 'power2.out' });
+  gsap.from('.cover-side-sticker, .cover-spark, .cover-doodle-squiggle', { scale: 0.5, rotation: -18, autoAlpha: 0, duration: 0.72, stagger: 0.08, delay: 0.46, ease: 'back.out(1.7)' });
 
-  // Cover: continuous CSS orbit + gentle entrance and scroll-linked exit.
-  gsap.from('.cover-kicker', { y: 14, autoAlpha: 0, duration: .65, delay: .12, ease: 'power2.out' });
-  gsap.from('.cover-title', { y: 42, autoAlpha: 0, duration: 1, delay: .18, ease: 'power3.out' });
-  gsap.from('.cover-welcome, .scroll-invite', { y: 18, autoAlpha: 0, duration: .72, stagger: .12, delay: .48, ease: 'power2.out' });
-  gsap.from('.cover-side-sticker, .cover-spark', { scale: .45, rotation: -18, autoAlpha: 0, duration: .8, stagger: .1, delay: .62, ease: 'back.out(1.7)' });
-  const cover = document.querySelector('.cover-section');
-  const coverContent = document.querySelector('.cover-content');
-  if (cover && coverContent) {
-    gsap.to(coverContent, {
-      yPercent: -10,
-      scale: .96,
-      autoAlpha: .55,
+  // Kinetic Typography: staggered line reveals on all section headings
+  gsap.utils.toArray('.kinetic-heading').forEach((heading) => {
+    const lines = heading.querySelectorAll('.kinetic-line');
+    if (!lines.length) return;
+    gsap.from(lines, {
+      y: 44,
+      skewY: 2.5,
+      autoAlpha: 0,
+      duration: 0.8,
+      stagger: 0.12,
+      ease: 'power3.out',
+      scrollTrigger: { trigger: heading, start: 'top 84%', once: true }
+    });
+  });
+
+  // Parallax & floating elements
+  gsap.utils.toArray('[data-parallax]').forEach((el) => {
+    const factor = parseFloat(el.dataset.parallax || '0.1');
+    gsap.to(el, {
+      y: () => -120 * factor,
+      rotation: factor > 0 ? 12 : -12,
       ease: 'none',
-      scrollTrigger: { trigger: cover, start: 'top top', end: 'bottom top', scrub: .7 }
+      scrollTrigger: { trigger: el.closest('section') || el, start: 'top bottom', end: 'bottom top', scrub: 0.8 }
     });
-    gsap.to('.cover-spark-one', {
-      y: -50, rotation: 55, ease: 'none',
-      scrollTrigger: { trigger: cover, start: 'top top', end: 'bottom top', scrub: .8 }
-    });
-  }
-
-  // About: the portrait gently lifts into view; body copy appears as a readable sequence.
-  gsap.from('.about-heading-wrap .about-title', {
-    y: 65, rotate: -2, autoAlpha: 0, duration: 1,
-    scrollTrigger: { trigger: '.about-heading-wrap', start: 'top 78%', once: true }
-  });
-  gsap.from('.about-greeting', {
-    y: 24, rotate: 12, autoAlpha: 0, duration: .7, ease: 'back.out(1.5)',
-    scrollTrigger: { trigger: '.about-heading-wrap', start: 'top 75%', once: true }
-  });
-  gsap.from('.portrait-frame', {
-    y: 80, rotate: -4, scale: .92, autoAlpha: 0, duration: 1.05, ease: 'power3.out',
-    scrollTrigger: { trigger: '.portrait-column', start: 'top 78%', once: true }
-  });
-  gsap.from('.about-copy > *', {
-    y: 24, autoAlpha: 0, duration: .72, stagger: .13, ease: 'power2.out',
-    scrollTrigger: { trigger: '.about-copy', start: 'top 78%', once: true }
-  });
-  gsap.to('.portrait-tape', {
-    rotation: 3, y: -5, ease: 'none',
-    scrollTrigger: { trigger: '.about-section', start: 'top bottom', end: 'bottom top', scrub: .8 }
   });
 
-  // Education: let the university mark sit behind the portrait while the chapter reveals in layers.
-  gsap.from('.education-section-heading', {
-    y: 42, autoAlpha: 0, duration: .85, ease: 'power3.out',
-    scrollTrigger: { trigger: '.education-section', start: 'top 78%', once: true }
-  });
-  gsap.from('.education-info-card', {
-    x: -35, rotate: -1.2, autoAlpha: 0, duration: .9, ease: 'power3.out',
-    scrollTrigger: { trigger: '.education-layout', start: 'top 78%', once: true }
-  });
-  gsap.from('.education-visual', {
-    y: 54, scale: .96, autoAlpha: 0, duration: 1, ease: 'power3.out',
-    scrollTrigger: { trigger: '.education-visual', start: 'top 82%', once: true }
-  });
-  gsap.from('.education-gpa', {
-    scale: .78, rotate: -5, autoAlpha: 0, duration: .72, delay: .15, ease: 'back.out(1.6)',
-    scrollTrigger: { trigger: '.education-info-card', start: 'top 76%', once: true }
-  });
-  gsap.to('.education-backdrop-shape', {
-    rotation: 9, yPercent: -7, ease: 'none',
-    scrollTrigger: { trigger: '.education-section', start: 'top bottom', end: 'bottom top', scrub: .9 }
-  });
+  // 4 Cinematic Pinned Scenes on Desktop (>= 960px)
+  const mm = gsap.matchMedia();
+  mm.add('(min-width: 960px)', () => {
+    // Scene 1: Cover kinetic split + sun prism expansion
+    const cover = document.querySelector('.cover-section');
+    if (cover) {
+      const coverTl = gsap.timeline({
+        scrollTrigger: {
+          trigger: cover,
+          start: 'top top',
+          end: '+=460',
+          pin: true,
+          scrub: 0.7,
+          anticipatePin: 1
+        }
+      });
+      coverTl
+        .to('.kinetic-cover-top', { xPercent: -10, scale: 1.06, ease: 'none' }, 0)
+        .to('.kinetic-cover-bottom', { xPercent: 10, scale: 1.06, ease: 'none' }, 0)
+        .to('.cover-sun', { scale: 1.24, opacity: 0.9, ease: 'none' }, 0)
+        .to('.sticker-hello', { x: -48, y: -30, rotation: -22, ease: 'none' }, 0)
+        .to('.sticker-chaos', { x: 48, y: -24, rotation: 18, ease: 'none' }, 0)
+        .to('.sticker-smiley', { x: 36, y: 30, rotation: 40, ease: 'none' }, 0);
+    }
 
-  // Toolkit: staged reveal, mascot float interaction and moving playful annotations.
-  gsap.from('.toolkit-heading-copy > *', {
-    x: -42, autoAlpha: 0, duration: .8, stagger: .13, ease: 'power3.out',
-    scrollTrigger: { trigger: '.toolkit-heading', start: 'top 78%', once: true }
-  });
-  gsap.from('.toolkit-mascot', {
-    y: 75, rotate: 8, scale: .8, autoAlpha: 0, duration: 1.1, ease: 'back.out(1.35)',
-    scrollTrigger: { trigger: '.toolkit-mascot-stage', start: 'top 82%', once: true }
-  });
-  gsap.to('.toolkit-background-shape', {
-    yPercent: -20, rotation: 70, ease: 'none',
-    scrollTrigger: { trigger: '.toolkit-section', start: 'top bottom', end: 'bottom top', scrub: 1 }
-  });
-
-  // The work directory opens like a set of folders before the detailed experience stories.
-  gsap.from('.experience-directory-heading', {
-    y: 28, autoAlpha: 0, duration: .72, ease: 'power3.out',
-    scrollTrigger: { trigger: '.experience-directory', start: 'top 83%', once: true }
-  });
-  gsap.from('.experience-folder', {
-    y: 34, rotate: (i) => (i % 2 === 0 ? -1.2 : 1.2), autoAlpha: 0,
-    duration: .78, stagger: .12, ease: 'back.out(1.2)',
-    scrollTrigger: { trigger: '.experience-folder-grid', start: 'top 84%', once: true }
-  });
-
-  // Experience: each story enters on scroll; photo galleries reveal with a subtle mask-like lift.
-  gsap.utils.toArray('.experience-entry').forEach((entry, i) => {
-    gsap.from(entry, {
-      y: 52, rotate: i % 2 === 0 ? -.35 : .35, duration: .85, ease: 'power3.out',
-      scrollTrigger: { trigger: entry, start: 'top 82%', once: true }
-    });
-    const copy = entry.querySelectorAll('.entry-intro-block > *:not(.entry-org-logo)');
-    if (copy.length) {
-      gsap.from(copy, {
-        y: 25, autoAlpha: 0, duration: .65, stagger: .08, ease: 'power2.out',
-        scrollTrigger: { trigger: entry, start: 'top 72%', once: true }
+    // Scene 2: Toolkit Alter-Ego Stage pinned alongside Bento cards
+    const toolkitCol = document.querySelector('.toolkit-pinned-col');
+    const toolkitBento = document.querySelector('.toolkit-bento-col');
+    if (toolkitCol && toolkitBento) {
+      ScrollTrigger.create({
+        trigger: '.toolkit-stage-layout',
+        start: 'top 110px',
+        end: () => `+=${Math.max(0, toolkitBento.offsetHeight - toolkitCol.offsetHeight)}`,
+        pin: toolkitCol,
+        pinSpacing: true,
+        invalidateOnRefresh: true
       });
     }
-    const gallery = entry.querySelector('.journey-gallery');
-    if (gallery) {
-      gsap.from(gallery, {
-        y: 34, scale: .99, duration: .75, ease: 'power3.out',
-        scrollTrigger: { trigger: gallery, start: 'top 88%', once: true }
+
+    // Scene 3: Choose a folder directory pinned fan-out
+    const dir = document.querySelector('.experience-directory');
+    const folders = gsap.utils.toArray('.experience-folder');
+    if (dir && folders.length) {
+      gsap.from(folders, {
+        y: 48,
+        scale: 0.92,
+        rotate: (i) => (i === 0 ? -3 : i === 2 ? 3 : 0),
+        autoAlpha: 0,
+        stagger: 0.14,
+        ease: 'power3.out',
+        scrollTrigger: {
+          trigger: dir,
+          start: 'top 20%',
+          end: '+=340',
+          pin: true,
+          scrub: 0.7,
+          anticipatePin: 1
+        }
       });
     }
-    entry.querySelectorAll('.agency-campaign-block').forEach((campaign) => {
-      const campaignHeading = campaign.querySelector('.agency-campaign-heading');
-      const campaignCarousel = campaign.querySelector('.agency-campaign-carousel');
-      if (campaignHeading) {
-        gsap.from(campaignHeading, {
-          x: -28, autoAlpha: 0, duration: .72, ease: 'power3.out',
-          scrollTrigger: { trigger: campaign, start: 'top 84%', once: true }
-        });
-      }
-      if (campaignCarousel) {
-        gsap.from(campaignCarousel, {
-          y: 36, scale: .975, autoAlpha: 0, duration: .82, ease: 'power3.out',
-          scrollTrigger: { trigger: campaignCarousel, start: 'top 88%', once: true }
-        });
-      }
-    });
-    const deckButton = entry.querySelector('.deck-open-btn');
-    if (deckButton) {
-      gsap.from(deckButton, {
-        y: 28, autoAlpha: 0, duration: .7, ease: 'power2.out',
-        scrollTrigger: { trigger: deckButton, start: 'top 92%', once: true }
+
+    // Scene 4: Closing kinetic convergence
+    const closing = document.querySelector('.closing-section');
+    if (closing) {
+      // Keep the closing choreography, but do not pin this section.
+      // Pinning here was holding the previous Works viewport in place and
+      // creating a visual overlap/jump as Contact entered the scroll flow.
+      const closeTl = gsap.timeline({
+        scrollTrigger: {
+          trigger: closing,
+          start: 'top 82%',
+          end: 'bottom 18%',
+          scrub: 0.7,
+          invalidateOnRefresh: true
+        }
       });
+      closeTl
+        .from('.closing-line-one', { xPercent: -14, autoAlpha: 0.3, ease: 'none' }, 0)
+        .from('.closing-line-two', { xPercent: 14, autoAlpha: 0.3, ease: 'none' }, 0)
+        .to('.closing-sticker', { rotation: 18, scale: 1.08, ease: 'none' }, 0);
     }
   });
 
-  // Metric tiles land one by one so the evidence is easy to scan before the detail copy.
-  gsap.utils.toArray('.impact-stats').forEach((stats) => {
-    gsap.from(stats.querySelectorAll('.impact-stat'), {
-      y: 22, scale: .94, autoAlpha: 0, duration: .62, stagger: .09, ease: 'back.out(1.35)',
-      scrollTrigger: { trigger: stats, start: 'top 88%', once: true }
+  // Scroll-triggered card & metric reveals
+  gsap.utils.toArray('[data-reveal]').forEach((el) => {
+    if (el.classList.contains('experience-directory')) return;
+    gsap.from(el, {
+      y: 36, autoAlpha: 0, duration: 0.75, ease: 'power3.out',
+      scrollTrigger: { trigger: el, start: 'top 86%', once: true }
     });
   });
 
-  // Featured projects: title, story cards and evidence previews appear in a deliberate sequence.
-  gsap.from('.works-heading-row > *', {
-    y: 42, autoAlpha: 0, duration: .85, stagger: .16, ease: 'power3.out',
-    scrollTrigger: { trigger: '.works-heading-row', start: 'top 80%', once: true }
-  });
-  gsap.utils.toArray('.project-entry').forEach((project) => {
-    gsap.from(project.querySelector('.project-heading-row'), {
-      x: -38, autoAlpha: 0, duration: .8, ease: 'power3.out',
-      scrollTrigger: { trigger: project, start: 'top 79%', once: true }
+  gsap.utils.toArray('.impact-stats-grid').forEach((grid) => {
+    gsap.from(grid.querySelectorAll('.impact-stat'), {
+      y: 20, scale: 0.95, autoAlpha: 0, duration: 0.56, stagger: 0.08, ease: 'back.out(1.3)',
+      scrollTrigger: { trigger: grid, start: 'top 88%', once: true }
     });
-    const preview = project.querySelector('.project-deck-preview');
-    if (preview) {
-      gsap.from(preview, {
-        y: 55, scale: .975, autoAlpha: 0, duration: .9, ease: 'power3.out',
-        scrollTrigger: { trigger: preview, start: 'top 88%', once: true }
-      });
-    }
-    gsap.to(project.querySelector('.project-number-sticker'), {
-      rotation: 16, y: -12, ease: 'none',
-      scrollTrigger: { trigger: project, start: 'top bottom', end: 'bottom top', scrub: .8 }
-    });
-  });
-
-  // Additional storytelling layers across Toolkit, Experience and every Project.
-  gsap.from('.toolkit-panel', {
-    y: 34, autoAlpha: 0, duration: .72, stagger: .12, ease: 'power2.out',
-    scrollTrigger: { trigger: '.toolkit-grid', start: 'top 82%', once: true }
-  });
-  gsap.to('.toolkit-mascot-stage', {
-    y: -24, rotate: 1.2, ease: 'none',
-    scrollTrigger: { trigger: '.toolkit-section', start: 'top bottom', end: 'bottom top', scrub: .9 }
-  });
-  gsap.to('.mascot-sticker-label', {
-    rotate: -7, x: -10, ease: 'none',
-    scrollTrigger: { trigger: '.toolkit-section', start: 'top bottom', end: 'bottom top', scrub: 1.1 }
-  });
-  gsap.utils.toArray('.story-module, .learning-module, .project-story-module').forEach((module, i) => {
-    gsap.from(module, {
-      y: 28, autoAlpha: 0, duration: .68, ease: 'power2.out',
-      scrollTrigger: { trigger: module, start: 'top 88%', once: true }
-    });
-  });
-  gsap.utils.toArray('.journey-gallery-wrap').forEach((gallery, i) => {
-    gsap.from(gallery, {
-      y: 36, scale: .99, duration: .78, ease: 'power3.out',
-      scrollTrigger: { trigger: gallery, start: 'top 88%', once: true }
-    });
-    const note = gallery.querySelector('.journey-gallery-heading .hand-note');
-    if (note) gsap.from(note, { x: 35, rotate: -5, autoAlpha: 0, duration: .75, ease: 'back.out(1.5)', scrollTrigger: { trigger: gallery, start: 'top 82%', once: true } });
-  });
-  gsap.utils.toArray('.agency-campaign-row').forEach((row, i) => {
-    gsap.from(row.querySelector('.agency-visual'), {
-      clipPath: 'inset(0 0 100% 0 round 16px)', y: 28, duration: .9, ease: 'power3.out',
-      scrollTrigger: { trigger: row, start: 'top 82%', once: true }
-    });
-  });
-  gsap.utils.toArray('.project-meta-item').forEach((item) => {
-    gsap.from(item, { y: 16, autoAlpha: 0, duration: .55, ease: 'power2.out', scrollTrigger: { trigger: item, start: 'top 90%', once: true } });
-  });
-  gsap.utils.toArray('.project-deck-preview').forEach((preview) => {
-    const button = preview.querySelector('.deck-open-btn');
-    if (button) gsap.from(button, { y: 24, autoAlpha: 0, duration: .7, ease: 'power2.out', scrollTrigger: { trigger: button, start: 'top 92%', once: true } });
-  });
-
-  // Closing and contact: the portfolio's final chapter.
-  gsap.from('.closing-title', {
-    y: 70, scale: .88, rotate: -2, autoAlpha: 0, duration: 1,
-    scrollTrigger: { trigger: '.closing-section', start: 'top 76%', once: true }
-  });
-  gsap.to('.closing-sticker', {
-    rotation: 360, ease: 'none',
-    scrollTrigger: { trigger: '.closing-section', start: 'top bottom', end: 'bottom top', scrub: 1.2 }
-  });
-  gsap.from('.contact-details > *, .contact-intro-card > *', {
-    y: 32, autoAlpha: 0, duration: .7, stagger: .1, ease: 'power2.out',
-    scrollTrigger: { trigger: '.contact-grid', start: 'top 82%', once: true }
   });
 }
 
-// Interactive 3D tilt for photo frames, galleries, mascot stage and project previews.
+// ==========================================================================
+// PLAYFUL MICRO-INTERACTIONS: CUSTOM CURSOR, POP STICKERS, MAGNETIC & TILT
+// ==========================================================================
+// Pop Stickers (works on both desktop & touch!)
+document.querySelectorAll('.pop-sticker').forEach((sticker) => {
+  sticker.addEventListener('click', (event) => {
+    const label = sticker.dataset.pop || 'POP!';
+    if (!prefersReducedMotion) {
+      gsap.timeline()
+        .to(sticker, { scale: 1.18, rotate: -6, duration: 0.12, ease: 'power2.out' })
+        .to(sticker, { scale: 1, rotate: 0, duration: 0.45, ease: 'elastic.out(1, 0.45)' });
+
+      const burst = document.createElement('span');
+      burst.className = 'pop-burst';
+      burst.textContent = label;
+      const rect = sticker.getBoundingClientRect();
+      const x = event.clientX || rect.left + rect.width / 2;
+      const y = event.clientY || rect.top + rect.height / 2;
+      burst.style.left = `${x}px`;
+      burst.style.top = `${y}px`;
+      document.body.append(burst);
+
+      gsap.fromTo(burst,
+        { xPercent: -50, yPercent: -50, scale: 0.5, autoAlpha: 1 },
+        { y: -56, scale: 1.1, autoAlpha: 0, duration: 0.72, ease: 'power2.out', onComplete: () => burst.remove() }
+      );
+    }
+  });
+});
+
 if (canHover && !prefersReducedMotion) {
+  // Custom Liquid Glass Cursor
+  const cursor = document.querySelector('#playful-cursor');
+  const cursorLabel = cursor?.querySelector('.cursor-label');
+  if (cursor && cursorLabel) {
+    const xTo = gsap.quickTo(cursor, 'left', { duration: 0.18, ease: 'power3.out' });
+    const yTo = gsap.quickTo(cursor, 'top', { duration: 0.18, ease: 'power3.out' });
+
+    window.addEventListener('pointermove', (event) => {
+      cursor.classList.add('is-visible');
+      xTo(event.clientX);
+      yTo(event.clientY);
+    });
+    document.addEventListener('pointerleave', () => cursor.classList.remove('is-visible'));
+
+    document.querySelectorAll('[data-cursor]').forEach((target) => {
+      target.addEventListener('pointerenter', () => {
+        cursorLabel.textContent = target.dataset.cursor || '';
+        cursor.classList.add('has-label');
+      });
+      target.addEventListener('pointerleave', () => {
+        cursor.classList.remove('has-label');
+      });
+    });
+  }
+
+  // Cursor specular sheen on glass cards
+  document.querySelectorAll('.glass-interactive').forEach((el) => {
+    el.addEventListener('pointermove', (event) => {
+      const rect = el.getBoundingClientRect();
+      el.style.setProperty('--mouse-x', `${((event.clientX - rect.left) / rect.width) * 100}%`);
+      el.style.setProperty('--mouse-y', `${((event.clientY - rect.top) / rect.height) * 100}%`);
+    });
+  });
+
+  // Magnetic buttons
+  document.querySelectorAll('.magnetic-btn').forEach((btn) => {
+    btn.addEventListener('pointermove', (event) => {
+      const rect = btn.getBoundingClientRect();
+      const dx = (event.clientX - (rect.left + rect.width / 2)) * 0.22;
+      const dy = (event.clientY - (rect.top + rect.height / 2)) * 0.24;
+      gsap.to(btn, { x: dx, y: dy, duration: 0.24, ease: 'power2.out', overwrite: true });
+    });
+    btn.addEventListener('pointerleave', () => {
+      gsap.to(btn, { x: 0, y: 0, duration: 0.55, ease: 'elastic.out(1, 0.45)', overwrite: true });
+    });
+  });
+
+  // 3D Tilt cards
   document.querySelectorAll('.tilt-card').forEach((card) => {
     card.addEventListener('pointermove', (event) => {
       const rect = card.getBoundingClientRect();
       const px = (event.clientX - rect.left) / rect.width;
       const py = (event.clientY - rect.top) / rect.height;
-      gsap.to(card, {
-        rotateY: (px - .5) * 4.5,
-        rotateX: (.5 - py) * 4.5,
-        transformPerspective: 1000,
-        duration: .35,
-        ease: 'power2.out',
-        overwrite: true
-      });
+      gsap.to(card, { rotateY: (px - 0.5) * 7, rotateX: (0.5 - py) * 7, transformPerspective: 1000, duration: 0.3, ease: 'power2.out', overwrite: true });
     });
     card.addEventListener('pointerleave', () => {
-      gsap.to(card, { rotateX: 0, rotateY: 0, duration: .6, ease: 'elastic.out(1,.55)', overwrite: true });
+      gsap.to(card, { rotateX: 0, rotateY: 0, duration: 0.55, ease: 'elastic.out(1, 0.55)', overwrite: true });
     });
   });
 
+  // Mascot playful interaction
   const mascotStage = document.querySelector('.toolkit-mascot-stage');
   const mascot = document.querySelector('.toolkit-mascot');
   if (mascotStage && mascot) {
     mascotStage.addEventListener('pointermove', (event) => {
       const rect = mascotStage.getBoundingClientRect();
-      const x = (event.clientX - rect.left) / rect.width - .5;
-      const y = (event.clientY - rect.top) / rect.height - .5;
-      mascotStage.classList.add('is-active');
-      gsap.to(mascot, { rotateY: x * 13, rotateX: -y * 10, x: x * 9, y: y * 7, transformPerspective: 850, duration: .45, ease: 'power2.out', overwrite: true });
+      const x = (event.clientX - rect.left) / rect.width - 0.5;
+      const y = (event.clientY - rect.top) / rect.height - 0.5;
+      gsap.to(mascot, { rotateY: x * 15, rotateX: -y * 12, x: x * 12, y: y * 10, transformPerspective: 850, duration: 0.4, ease: 'power2.out', overwrite: true });
     });
     mascotStage.addEventListener('pointerleave', () => {
-      mascotStage.classList.remove('is-active');
-      gsap.to(mascot, { rotateX: 0, rotateY: 0, x: 0, y: 0, duration: .65, ease: 'elastic.out(1,.5)', overwrite: true });
+      gsap.to(mascot, { rotateX: 0, rotateY: 0, x: 0, y: 0, duration: 0.6, ease: 'elastic.out(1, 0.5)', overwrite: true });
     });
-    mascot.addEventListener('click', () => {
+    mascotStage.addEventListener('click', () => {
       gsap.timeline()
-        .to(mascot, { y: -24, rotate: -5, duration: .18, ease: 'power2.out' })
-        .to(mascot, { y: 0, rotate: 4, duration: .28, ease: 'bounce.out' })
-        .to(mascot, { rotate: 0, duration: .22, ease: 'power2.out' });
+        .to(mascot, { y: -28, rotate: -8, duration: 0.16, ease: 'power2.out' })
+        .to(mascot, { y: 0, rotate: 5, duration: 0.3, ease: 'bounce.out' })
+        .to(mascot, { rotate: 0, duration: 0.2, ease: 'power2.out' });
     });
   }
 }
 
-// Ensure scroll geometry is recalculated after the slides/photos and fonts settle.
 window.addEventListener('load', async () => {
   const imagePromises = [...document.images].map((img) => img.decode?.().catch(() => null));
   await Promise.all([document.fonts?.ready, ...imagePromises]);
-  ScrollTrigger.refresh();
-  updateProgress();
+  requestAnimationFrame(() => {
+    ScrollTrigger.sort();
+    ScrollTrigger.refresh();
+    updateProgress();
+  });
 });
 window.addEventListener('resize', () => ScrollTrigger.refresh());
-
-if (prefersReducedMotion) {
-  document.querySelectorAll('[data-reveal]').forEach((element) => {
-    element.style.opacity = '1';
-    element.style.transform = 'none';
-  });
-}
