@@ -1,0 +1,319 @@
+/* The menu opens from the header. The viewer rises into reading position. */
+#panel {
+  --rest: translateY(26px) scale(0.94);
+  --time: 290ms;
+  --curve: cubic-bezier(0.22, 1, 0.36, 1);
+  border: 0;
+}
+#panel[open] {
+  opacity: 1;
+  transform: none;
+  transition:
+    opacity var(--time) var(--curve),
+    transform var(--time) var(--curve);
+}
+#panel[open]::backdrop {
+  opacity: 1;
+  transition: opacity var(--time) var(--curve);
+  background: #121634bd;
+}
+#panel[data-closing] {
+  --time: 175ms;
+  --curve: cubic-bezier(0.45, 0, 0.78, 0.45);
+  opacity: 0;
+  transform: var(--rest);
+  pointer-events: none;
+}
+#panel[data-closing]::backdrop {
+  opacity: 0;
+}
+@starting-style {
+  #panel[open] {
+    opacity: 0;
+    transform: var(--rest);
+  }
+  #panel[open]::backdrop {
+    opacity: 0;
+  }
+}
+#panel button,
+#panel a {
+  touch-action: manipulation;
+}
+#panel #close {
+  width: 42px;
+  height: 42px;
+  font: 30px/1 Arial;
+}
+#panel[data-kind="menu"] {
+  --rest: translateY(-16px) scale(0.89);
+  transform-origin: 96% 0;
+  width: min(440px, 94vw);
+  margin: 0;
+  inset: clamp(12px, 2vw, 34px) 4vw auto auto;
+  max-height: calc(100dvh - clamp(24px, 4vw, 68px));
+  border-radius: 26px;
+  background: var(--paper);
+  padding: clamp(16px, 3.1dvh, 30px);
+}
+.menuHead {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-weight: bold;
+  font-size: 19px;
+}
+.menuHead img {
+  width: 44px;
+  border-radius: 50%;
+}
+#panel nav {
+  display: grid;
+  gap: 1px;
+  margin: clamp(12px, 2.4dvh, 26px) 0;
+}
+#panel nav a {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  font: clamp(23px, 4.9dvh, 44px)/1.1 Anton;
+  text-transform: uppercase;
+  border-top: 1px solid #11163733;
+  padding: clamp(5px, 1dvh, 12px) 6px;
+  min-height: 43px;
+}
+#panel nav span {
+  font: 15px "Gochi Hand";
+  color: var(--blue);
+}
+#panel nav a:is(:hover, :focus-visible) {
+  background: var(--lime);
+  border-radius: 8px;
+  border-color: transparent;
+}
+#panel[data-kind="menu"] .shortcut {
+  border: 0;
+  background: var(--ink);
+  color: var(--paper);
+  padding: 0 14px;
+  border-radius: 24px;
+  min-height: 44px;
+  font-size: 13px;
+}
+#panel[data-kind="menu"] .shortcut + .shortcut {
+  background: var(--pink);
+  color: var(--ink);
+  margin-left: 6px;
+}
+#panel[data-kind="gallery"] {
+  width: min(94vw, 1340px, calc(170dvh - 276px));
+  min-width: min(94vw, 580px);
+  max-height: 95dvh;
+  border-radius: 22px;
+  background: var(--ink);
+  color: var(--paper);
+  padding: clamp(14px, 2.3dvh, 26px);
+}
+#panel[data-kind="gallery"] #close {
+  background: var(--paper);
+  color: var(--ink);
+  top: 0;
+}
+.albumHead {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 0 52px 14px 0;
+  min-height: 42px;
+}
+.albumIcon {
+  width: clamp(40px, 6dvh, 60px);
+  height: clamp(40px, 6dvh, 60px);
+}
+#content .album h3 {
+  font-size: clamp(21px, min(3vw, 4.5dvh), 44px);
+  line-height: 1.1;
+  letter-spacing: 0;
+  margin: 0;
+  color: var(--tone);
+}
+.lightbox {
+  display: grid;
+  grid-template: 100% / 100%;
+  place-items: center;
+  width: 100%;
+  height: min(64dvh, 51vw);
+  overflow: hidden;
+  border-radius: 10px;
+  background: #090e27;
+}
+#frame {
+  height: 100%;
+  min-height: 0;
+  object-fit: contain;
+  touch-action: pan-y pinch-zoom;
+}
+.legend {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  min-height: 48px;
+  font-size: 14px;
+  line-height: 1.35;
+}
+#count {
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  color: var(--tone);
+}
+#caption {
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+#full {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-left: auto;
+  white-space: nowrap;
+  min-height: 42px;
+}
+#full svg {
+  width: 16px;
+  height: 16px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+}
+.transport {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+}
+.transport > button {
+  background: var(--tone);
+  color: var(--ink);
+  font: 24px/1 Arial;
+  flex: 0 0 44px;
+  height: 44px;
+  border-radius: 50%;
+}
+.strip {
+  position: relative;
+  display: flex;
+  overflow-x: auto;
+  gap: 6px;
+  scrollbar-width: none;
+  overscroll-behavior-x: contain;
+  padding: 4px;
+}
+.strip button {
+  flex: 0 0 clamp(62px, 6.6vw, 96px);
+  border: 2px solid transparent;
+  padding: 2px;
+  opacity: 0.62;
+  border-radius: 7px;
+  overflow: hidden;
+}
+.strip button[aria-current="true"] {
+  border-color: var(--tone);
+  opacity: 1;
+}
+.strip button:focus-visible {
+  outline-offset: 0;
+}
+.strip img {
+  aspect-ratio: 16/9;
+  object-fit: cover;
+  border-radius: 3px;
+}
+#content .album p {
+  font-size: clamp(13px, 1.1vw, 16px);
+  line-height: 1.45;
+  margin: 12px 0 0;
+  max-width: unset;
+}
+@media (hover: hover) and (pointer: fine) {
+  .strip button:hover {
+    opacity: 1;
+  }
+  .transport > button:hover,
+  #panel[data-kind="gallery"] #close:hover {
+    background: white;
+  }
+  #full:hover {
+    color: var(--tone);
+  }
+}
+@media (max-width: 600px) {
+  #panel[data-kind="menu"] {
+    right: 3vw;
+  }
+  #panel[data-kind="menu"] .shortcut {
+    padding-inline: 10px;
+    font-size: clamp(11px, 3.35vw, 13px);
+  }
+  .albumHead {
+    gap: 6px;
+    margin-right: 46px;
+  }
+  .albumIcon {
+    width: 32px;
+    height: 36px;
+  }
+  .legend {
+    font-size: 12px;
+    gap: 8px;
+  }
+  .transport {
+    gap: 6px;
+  }
+  #panel[data-kind="gallery"] {
+    padding: 12px;
+  }
+  .lightbox {
+    height: calc((94vw - 24px) * 0.5625);
+  }
+  .album.photos .lightbox {
+    height: min(85vw, 49dvh);
+  }
+}
+@media (max-height: 530px) and (orientation: landscape) {
+  #panel[data-kind="gallery"] {
+    padding: 10px;
+  }
+  .albumHead {
+    margin-bottom: 6px;
+  }
+  .lightbox {
+    height: calc(95dvh - 172px);
+  }
+  .legend {
+    min-height: 38px;
+  }
+  .strip button {
+    flex-basis: 56px;
+  }
+  .strip {
+    padding: 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  #panel[open],
+  #panel[open]::backdrop {
+    transition: none;
+  }
+}
+
+@media (min-width: 601px) and (min-height: 531px) {
+  .album:has(p) .lightbox {
+    height: min(55dvh, 51vw);
+  }
+}
+@media (max-width: 355px) {
+  #panel[data-kind="menu"] .shortcut {
+    padding-inline: 7px;
+  }
+}

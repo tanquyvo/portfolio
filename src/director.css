@@ -1,0 +1,1170 @@
+#intro {
+  place-items: center;
+  clip-path: ellipse(100% 100% at 50% 50%);
+  background: radial-gradient(circle at center, #6578ff, var(--blue) 60%);
+}
+#intro .wake {
+  width: 100%;
+  display: grid;
+  place-items: center;
+}
+.wake div {
+  grid-area: 1/1;
+  width: 100%;
+}
+#intro small {
+  position: absolute;
+  right: 5%;
+  bottom: 5%;
+  font: 700 14px "Be Vietnam Pro";
+}
+.iris {
+  width: 150vmax;
+  height: 150vmax;
+  border-radius: 50%;
+  background: var(--lime);
+  position: absolute;
+  box-shadow:
+    0 0 0 7vmax var(--pink),
+    0 0 0 14vmax #ffda18;
+}
+.fast,
+.quiz,
+.shortcut {
+  padding: 12px 4px;
+  border-bottom: 2px solid;
+  line-height: 1;
+  margin-left: 18px;
+}
+.quiz,
+.shortcut {
+  margin: 0;
+}
+.tunnel {
+  position: relative;
+  background: var(--blue);
+}
+#home {
+  background: radial-gradient(
+    ellipse at 73% 47%,
+    #edffa1 0%,
+    #cbfa4e 32%,
+    var(--lime) 63%
+  );
+}
+.gate {
+  position: absolute;
+  inset: 0;
+  z-index: 6;
+  display: grid;
+  place-items: center;
+  pointer-events: none;
+  overflow: hidden;
+  background: var(--blue);
+}
+.gate > *,
+.vortex b {
+  position: absolute;
+}
+.vortex {
+  width: 90vmax;
+  aspect-ratio: 1;
+  display: grid;
+  place-items: center;
+}
+.vortex b {
+  width: 100%;
+  height: 90%;
+  border-radius: 45% 55% 42% 58%;
+  background: var(--ink);
+  box-shadow: inset 0 0 3vw #0005;
+}
+.vortex b:nth-child(2) {
+  scale: 0.86;
+  rotate: 32deg;
+  background: var(--pink);
+}
+.vortex b:nth-child(3) {
+  scale: 0.72;
+  rotate: 65deg;
+  background: var(--ink);
+}
+.vortex b:nth-child(4) {
+  scale: 0.59;
+  rotate: 94deg;
+  background: #ff693e;
+}
+.vortex b:nth-child(5) {
+  scale: 0.5;
+  rotate: 132deg;
+  background: var(--lime);
+}
+.vortex b:nth-child(6) {
+  scale: 0.4;
+  rotate: 171deg;
+  background: var(--blue);
+}
+.inside {
+  text-align: center;
+  color: var(--paper);
+  font: min(10vw, 13svh)/1 Anton;
+  text-transform: uppercase;
+  text-shadow: 0 0.06em var(--ink);
+}
+.inside span {
+  font: clamp(20px, 3vw, 48px) "Gochi Hand";
+  display: block;
+  text-shadow: none;
+  text-transform: none;
+  color: var(--lime);
+  margin-top: 0.45em;
+}
+.gate > img {
+  width: min(17vw, 23svh);
+  height: min(17vw, 23svh);
+  filter: drop-shadow(5px 12px 9px #10164345);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .tunnel {
+    padding-bottom: 135svh;
+  }
+  #home {
+    position: sticky;
+    top: min(0px, calc(100svh - var(--hh, 100svh)));
+  }
+  #about {
+    margin-top: -28svh;
+    border-radius: 50% 50% 0 0 / 11svh 11svh 0 0;
+  }
+}
+.swing {
+  margin: clamp(76px, 6vw, 115px) auto 0;
+  position: relative;
+  cursor: grab;
+  perspective: 1200px;
+  transform-origin: 50% -65px;
+  touch-action: pan-y;
+  user-select: none;
+}
+.swing:active {
+  cursor: grabbing;
+}
+.swing:before,
+.swing:after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  translate: -50%;
+  z-index: 4;
+  pointer-events: none;
+}
+.swing:before {
+  bottom: 100%;
+  width: 34px;
+  height: 65px;
+  background:
+    repeating-linear-gradient(90deg, transparent 0 2px, #fff2 2px 3px),
+    linear-gradient(90deg, #142ca5, #496aff, #142ca5);
+  border-radius: 8px;
+  box-shadow: 0 6px 8px #12163730;
+}
+.swing:after {
+  top: -27px;
+  width: 19px;
+  height: 38px;
+  border: 5px solid #eee;
+  border-radius: 45%;
+  background: linear-gradient(110deg, #333, #fff 44%, #686363 72%, white);
+  box-shadow: 1px 2px 2px #0006;
+}
+.flip {
+  transform-style: preserve-3d;
+  transition: transform 0.6s cubic-bezier(0.22, 0.8, 0.35, 1);
+  rotate: -2deg;
+}
+.flip.flipped {
+  transform: rotateY(180deg);
+}
+#education .idcard,
+.return {
+  backface-visibility: hidden;
+  rotate: 0;
+  margin: 0;
+  box-shadow:
+    inset 0 0 10px white,
+    0 0 0 6px #ffffff85,
+    0 8px 0 6px #9d762680,
+    0 24px 30px #915d1547;
+}
+.idcard:before {
+  right: 43%;
+  top: 4%;
+}
+.return {
+  position: absolute;
+  inset: 0;
+  background: var(--ink);
+  color: white;
+  border-radius: 24px;
+  transform: rotateY(180deg);
+  display: grid;
+  justify-items: center;
+  align-content: center;
+  gap: 1em;
+  padding: 6%;
+  text-align: center;
+}
+.return b {
+  font: clamp(26px, 4vw, 60px) Anton;
+  color: var(--lime);
+}
+.return i {
+  width: 55%;
+  height: 28px;
+  background: repeating-linear-gradient(
+    90deg,
+    white 0 2px,
+    transparent 2px 6px,
+    white 6px 10px,
+    transparent 10px 13px
+  );
+}
+.dragHint {
+  text-align: center;
+  margin-top: 30px;
+  font: 23px "Gochi Hand";
+}
+.zip,
+.boom,
+.tear,
+.post {
+  position: relative;
+  overflow: hidden;
+  display: grid;
+  place-items: center;
+  height: clamp(130px, 19vw, 350px);
+  font: clamp(30px, 6vw, 100px)/1 Anton;
+  text-transform: uppercase;
+}
+.boom {
+  background: linear-gradient(#b8adff 50%, #ff683e 50%);
+}
+.boom div,
+.boom i {
+  display: grid;
+  place-items: center;
+  position: absolute;
+  border-radius: 50%;
+}
+.boom i {
+  width: 170vw;
+  aspect-ratio: 1;
+  background: #ff683e;
+}
+.boom i:nth-child(2) {
+  width: 115vw;
+  background: #ffdd19;
+}
+.boom i:nth-child(3) {
+  width: 89vw;
+  background: var(--ink);
+}
+.boom i:nth-child(4) {
+  width: 64vw;
+  background: #ff84ce;
+}
+.boom i:nth-child(5) {
+  width: 47vw;
+  background: #ff683e;
+}
+.boom strong {
+  rotate: -6deg;
+  position: relative;
+  color: var(--ink);
+  font-weight: 400;
+  background: var(--lime);
+  padding: 0.15em 0.25em;
+  box-shadow: 0 0.1em var(--ink);
+}
+.tear {
+  display: block;
+  height: clamp(100px, 12vw, 230px);
+  background: linear-gradient(178deg, #ff683e 49%, #ffeefa 49%);
+}
+.tear span {
+  position: absolute;
+  top: 23%;
+  rotate: -2deg;
+  white-space: nowrap;
+  border-block: 4px dashed;
+  background: #ffda18;
+  font-size: max(38px, 5vw);
+  padding: 0.18em;
+}
+.post {
+  background: var(--paper);
+  perspective: 800px;
+  height: clamp(160px, 24vw, 390px);
+}
+.paperfold {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  background:
+    linear-gradient(30deg, #3047ee 49.9%, transparent 50%) left/50.1% 100%
+      no-repeat,
+    linear-gradient(-30deg, #3047ee 49.9%, transparent 50%) right/50.1% 100%
+      no-repeat,
+    #91a4ff;
+  transform-origin: center bottom;
+  clip-path: polygon(0 0, 50% 26%, 100% 0, 100% 100%, 0 100%);
+}
+.paperfold strong {
+  background: var(--lime);
+  border-radius: 50%;
+  padding: 0.35em 0.6em;
+  rotate: -8deg;
+  box-shadow: 0 0.06em var(--ink);
+  font-weight: 400;
+}
+.answer {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  margin-top: 20px;
+}
+.answer img {
+  width: min(25%, 170px);
+}
+.messages {
+  display: grid;
+  gap: 0.5em;
+  max-width: 600px;
+  margin: 3vw auto;
+}
+.messages b {
+  width: fit-content;
+  background: white;
+  padding: 12px 20px;
+  border-radius: 25px 25px 25px 4px;
+}
+.messages b:nth-of-type(2) {
+  justify-self: end;
+  background: var(--ink);
+  color: white;
+  border-radius: 25px 25px 4px;
+}
+.crew {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  justify-content: center;
+}
+.crew i {
+  display: block;
+  border-radius: 50%;
+  width: clamp(8px, 1vw, 15px);
+  aspect-ratio: 1;
+  background: var(--blue);
+}
+.crew i:nth-child(5n) {
+  background: #ff683e;
+}
+.meter {
+  display: block;
+  width: 80%;
+  height: 7px;
+  background: #3047ee;
+  transform-origin: left;
+  margin-top: 8px;
+  border-radius: 5px;
+}
+#works {
+  padding: 0;
+  background: var(--ink);
+  position: relative;
+}
+.desk {
+  position: relative;
+  height: 100svh;
+  min-height: 570px;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  background:
+    radial-gradient(#ffffff25 1px, transparent 1.5px) 0 0/25px 25px,
+    radial-gradient(ellipse at 50% 62%, #4844b3, var(--ink) 68%);
+}
+.pitch {
+  position: absolute;
+  top: 13%;
+  text-align: center;
+}
+#works h2 {
+  font-size: min(7.3vw, 11svh);
+  text-wrap: initial;
+}
+#works .note {
+  font-size: min(5vw, 3.8svh);
+  margin: 0.45em 0;
+  transform: rotate(-2deg);
+}
+.computer {
+  width: min(56vw, 73svh);
+  aspect-ratio: 1.64;
+  position: absolute;
+  transform: translateY(5%) rotate(-3deg);
+  perspective: clamp(1600px, 355vw, 480svh);
+  perspective-origin: 50% 100%;
+}
+.chassis {
+  position: absolute;
+  inset: 0;
+  transform-style: preserve-3d;
+  transform-origin: 50% 100%;
+  transform: rotateX(-13deg);
+}
+.lid {
+  transform-origin: 50% 100%;
+  transform: rotateX(16deg);
+}
+.finder strong {
+  display: flex;
+  align-items: center;
+  gap: 0.4em;
+}
+.finder svg {
+  width: 1.08em;
+  height: 1.08em;
+  color: inherit;
+}
+.lid {
+  position: absolute;
+  inset: 0;
+  padding: 2.1%;
+  border-radius: 4%/6%;
+  background: linear-gradient(110deg, #292941, #08081a);
+  border: 3px solid #c2c3df;
+  box-shadow: 0 5px 0 #575971;
+}
+.lid:before {
+  content: "";
+  background: #747492;
+  position: absolute;
+  top: 1.3%;
+  left: 50%;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+}
+.screen {
+  height: 100%;
+  border-radius: 2%/4%;
+  background-color: #a396ff;
+  background-image: linear-gradient(130deg, #fff4, transparent 35%);
+  position: relative;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  color: var(--ink);
+}
+.finder {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  padding: 1.3% 4%;
+  display: flex;
+  justify-content: space-between;
+  font-size: clamp(9px, 1vw, 16px);
+  background: #fff9;
+}
+#ideas {
+  z-index: 2;
+  display: grid;
+  place-items: center;
+  font-size: clamp(12px, 1.5vw, 24px);
+  gap: 0.62em;
+}
+#ideas:after {
+  display: none;
+}
+.folder {
+  width: 5em;
+  aspect-ratio: 1.45;
+  background: linear-gradient(#fff8ae, #ffcb30);
+  border-radius: 0.45em;
+  box-shadow:
+    0 -6px #e99312,
+    0 0.28em 0.42em #28176f52;
+  position: relative;
+}
+.folder:before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: -0.62em;
+  background: #f6ad24;
+  width: 43%;
+  height: 0.66em;
+  border-radius: 0.3em 0.5em 0 0;
+}
+.folder:after {
+  content: "✳";
+  font-size: 1.7em;
+  line-height: 2;
+  color: #b26911;
+}
+.files {
+  position: absolute;
+  display: flex;
+  width: 94%;
+  justify-content: space-evenly;
+}
+.files button {
+  width: 23%;
+  font-size: min(1vw, 2svh);
+  transition: scale 0.2s;
+}
+.files button:hover {
+  scale: 1.15;
+}
+.files img {
+  height: min(8vw, 10svh);
+  margin-bottom: 0.6em;
+}
+.keys {
+  position: absolute;
+  left: 0;
+  top: 100%;
+  width: 100%;
+  height: 88%;
+  transform-origin: 50% 0;
+  transform: rotateX(90deg);
+  transform-style: preserve-3d;
+  border-radius: 2% 2% 4% 4%;
+  background: linear-gradient(#767993, #c6cadc 8%, #a7acc4 55%, #dbdfef);
+  box-shadow: inset 0 2px 6px #37395080;
+}
+.keys::before,
+.keys::after {
+  content: "";
+  position: absolute;
+}
+.keys::before {
+  background: #484965;
+  height: 4%;
+  top: -1%;
+  left: 8%;
+  width: 84%;
+  border-radius: 20px;
+}
+.keys::after {
+  top: 99%;
+  left: 0;
+  width: 100%;
+  height: 3%;
+  transform-origin: 50% 0;
+  transform: rotateX(-90deg);
+  background: linear-gradient(
+    90deg,
+    #767998,
+    #b2b6cc 6%,
+    #8b8eac 50%,
+    #bdc1d9 94%,
+    #696e90
+  );
+  border-radius: 0 0 12px 12px;
+  box-shadow: 0 12px 24px #07062180;
+}
+.keybed {
+  position: absolute;
+  inset: 9% 6% 34%;
+  display: grid;
+  gap: 4%;
+  grid-template-rows: repeat(5, 1fr);
+}
+.keybed div {
+  display: flex;
+  gap: 1%;
+}
+.keybed i {
+  background: #24253e;
+  flex: 1;
+  box-shadow: 0 2px #565670;
+  border-radius: 12%;
+}
+.keybed div:last-child i:nth-child(4) {
+  flex: 5;
+}
+.keybed div:nth-child(4) i:first-child,
+.keybed div:nth-child(4) i:last-child {
+  flex: 1.7;
+}
+.trackpad {
+  position: absolute;
+  inset: 70% 34% 4%;
+  border-radius: 6%;
+  border: 1.5px solid #8387a5;
+  background: #adb2cc;
+}
+.hint {
+  position: absolute;
+  bottom: 2.5%;
+  font: 22px "Gochi Hand";
+  color: var(--lime);
+}
+#works.playing {
+  height: 663svh;
+}
+.playing .cinema {
+  position: sticky;
+  top: 0;
+  height: 100svh;
+  overflow: clip;
+}
+.playing .desk,
+.playing #cases,
+.playing .case {
+  position: absolute;
+  inset: 0;
+  min-height: 0;
+}
+.playing .case {
+  padding: 7svh 6vw 5svh;
+  gap: 4vw;
+}
+.playing .case h2 {
+  font-size: min(5.38vw, 8.1svh);
+  margin-top: 2svh;
+}
+.playing .case p {
+  font-size: min(1.28vw, 2.25svh);
+}
+.playing .visual {
+  max-width: 44vw;
+}
+.playing .stats {
+  margin-top: 2.6svh;
+}
+.playing .stats b {
+  font-size: min(4vw, 6svh);
+}
+.playing .actions {
+  gap: 1vw;
+  font-size: min(1.24vw, 17px);
+}
+.tabs {
+  display: none;
+}
+.playing .tabs {
+  display: flex;
+  gap: 3px;
+  position: absolute;
+  bottom: 2.5%;
+  left: 50%;
+  translate: -50%;
+  border-radius: 99px;
+  background: #ffffff9c;
+  padding: 4px;
+  backdrop-filter: blur(12px);
+}
+.tabs button {
+  padding: 8px 16px;
+  border-radius: 24px;
+  font-size: 13px;
+}
+.tabs [aria-current="true"] {
+  background: var(--ink);
+  color: white;
+}
+.contactSheet {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 2svh;
+}
+.contactSheet button {
+  width: 20%;
+  transition: transform 0.25s;
+  overflow: hidden;
+  border-radius: 6px;
+  box-shadow: 0 2px 4px #11163748;
+}
+.contactSheet button:hover {
+  transform: scale(1.28) translateY(-5%);
+}
+.contactSheet img {
+  aspect-ratio: 16/9;
+  object-fit: cover;
+}
+.case .visual > img:not(.object) {
+  display: none;
+}
+.case article > b {
+  display: inline-block;
+  border-bottom: 2px solid;
+  font-size: clamp(15px, 1.45vw, 24px);
+}
+.case .visual > img.object {
+  pointer-events: none;
+}
+.world {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+}
+.world > * {
+  position: absolute;
+  width: 6vw;
+  height: 6vw;
+  left: 45%;
+  top: -2%;
+}
+.world > *:nth-child(2) {
+  left: -2%;
+  top: 42%;
+}
+.world > *:nth-child(3) {
+  left: 9%;
+  top: 90%;
+  rotate: -32deg;
+}
+.world > *:nth-child(4) {
+  left: 93%;
+  top: 74%;
+}
+.world > *:nth-child(5) {
+  left: 71%;
+  top: 95%;
+}
+.world > *:nth-child(6) {
+  left: 62%;
+  top: -4%;
+}
+.world > *:nth-child(7) {
+  left: 15%;
+  top: 3%;
+  width: 4vw;
+}
+.world > *:nth-child(8) {
+  left: 98%;
+  top: 14%;
+}
+#koko-krunch .world {
+  background:
+    radial-gradient(
+      ellipse 50% 64% at 86% 64%,
+      #fffbe8 0 70%,
+      transparent 70.3%
+    ),
+    radial-gradient(ellipse 22% 29% at 63% 84%, #fffbe8 70%, transparent 70.4%);
+}
+#koko-krunch .world i {
+  border-radius: 50%;
+  background: radial-gradient(
+    ellipse at 30% 19%,
+    #be7b54,
+    #782d16 48%,
+    #330911
+  );
+  scale: 0.54;
+  box-shadow: 8px 12px 12px #87251247;
+}
+#huda-ice-twist .world {
+  background: repeating-radial-gradient(
+    circle at 22% 55%,
+    #fff3 1px,
+    transparent 3px,
+    transparent 6vw
+  );
+}
+#huda-ice-twist .world i,
+#scentie-ecommerce .world i {
+  border-radius: 22%;
+  rotate: 24deg;
+  background: linear-gradient(135deg, #fff9, transparent 36%, #f8ffff33);
+  box-shadow:
+    inset 3px 4px 6px white,
+    inset -6px -6px 11px #ffffff99,
+    5px 9px 15px #1d479429;
+}
+#scentie-ecommerce .world {
+  background:
+    radial-gradient(ellipse at 67% 47%, white, transparent 51%),
+    radial-gradient(circle at 50% 100%, #ffbefe9c, transparent 50%);
+}
+#scentie-ecommerce .world i {
+  border-radius: 50%;
+  scale: 1.4;
+  background:
+    radial-gradient(circle at 27% 24%, white, transparent 15%),
+    linear-gradient(45deg, #ffa5ee77, transparent, #73edff87);
+}
+#babe-digital-creatory .world {
+  background: repeating-linear-gradient(#ffffff00 0 31px, #176f7c1a 31px 32px);
+  display: flex;
+  gap: 0.5vw;
+  justify-content: center;
+  padding: 4svh 0;
+  align-items: flex-start;
+}
+#babe-digital-creatory .world i {
+  position: static;
+  display: grid;
+  place-items: center;
+  width: 2.7vw;
+  height: 2.7vw;
+  background: var(--paper);
+  border-radius: 20%;
+  font: 1.35vw Anton;
+  box-shadow: 0 3px var(--ink);
+}
+#babe-digital-creatory .world i:nth-child(7n) {
+  background: var(--pink);
+  rotate: 8deg;
+}
+.diary {
+  padding: 5px 9px;
+  background: #fffcef;
+  display: inline-block;
+  font: 20px "Gochi Hand";
+  margin-left: 1em;
+  rotate: -5deg;
+}
+.balance {
+  margin-top: 2em;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.65em;
+  flex-wrap: wrap;
+  font-weight: bold;
+  font-size: 13px;
+}
+.balance input {
+  flex: 1;
+  min-width: 60px;
+  accent-color: var(--ink);
+}
+.balance output {
+  width: 100%;
+  text-align: center;
+  font: 21px "Gochi Hand";
+}
+@media (max-width: 800px) {
+  .fast {
+    font-size: 12px;
+    margin-left: 8px;
+  }
+  #home .pill {
+    padding: 14px;
+    font-size: 13px;
+    gap: 7px;
+  }
+  #home .location {
+    bottom: 10px;
+    font-size: 10px;
+  }
+  .inside {
+    font-size: 13vw;
+  }
+  .gate > img {
+    width: 22vw;
+    height: 22vw;
+  }
+  .pitch {
+    top: 20%;
+  }
+  #works h2 {
+    font-size: 11vw;
+    text-wrap: balance;
+  }
+  .computer {
+    width: min(72vw, 65svh);
+  }
+  .files button {
+    font-size: 9px;
+  }
+  .files img {
+    height: 12vw;
+  }
+  .hint {
+    bottom: 13%;
+  }
+  #babe-digital-creatory .world {
+    align-items: end;
+  }
+  #babe-digital-creatory .world i {
+    width: 5vw;
+    height: 5vw;
+    font-size: 2.8vw;
+  }
+  .world > * {
+    width: 12vw;
+    height: 12vw;
+  }
+  #home {
+    padding-bottom: 48px;
+  }
+  .crew {
+    margin: 1.4em auto;
+  }
+  .messages {
+    font-size: 14px;
+    margin: 2em auto;
+  }
+  .balance {
+    font-size: 11px;
+  }
+  .diary {
+    font-size: 16px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .files,
+  .hint {
+    display: none;
+  }
+  .flip {
+    transition: none;
+  }
+}
+.tunnel {
+  padding-bottom: 0;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .tunnel:after {
+    display: block;
+    content: "";
+    height: 135svh;
+  }
+}
+.logo {
+  filter: drop-shadow(0 0 1px #fff) drop-shadow(0 0 4px #ffffffa6);
+}
+.plane {
+  position: absolute;
+  width: clamp(80px, 12vw, 220px);
+  filter: drop-shadow(6px 10px 3px #11163747);
+  pointer-events: none;
+}
+.post {
+  overflow: clip;
+  overflow-clip-margin: 0;
+}
+.toys {
+  height: min(42svh, 440px);
+  background:
+    radial-gradient(#11163729 1px, transparent 2px) 0 0/22px 22px,
+    #ccbeff;
+  position: relative;
+  overflow: hidden;
+  border-radius: 24px;
+  border: 2px solid;
+}
+.toys button {
+  width: min(17%, 14svh);
+  height: min(40%, 14svh);
+  position: absolute;
+  top: 0;
+  left: 0;
+  touch-action: none;
+  cursor: grab;
+}
+.toys img {
+  height: 100%;
+  pointer-events: none;
+}
+.shortcut + .shortcut {
+  margin-left: 1em;
+}
+.files {
+  pointer-events: none;
+}
+.files button {
+  pointer-events: auto;
+}
+#works .pitch {
+  padding-inline: 5%;
+}
+@media (max-width: 800px) {
+  #works h2 {
+    font-size: 10.5vw;
+  }
+  .pitch {
+    width: 95%;
+  }
+  .lead p {
+    margin-bottom: 12px;
+  }
+  .stop .quiz {
+    font-size: 13px;
+    padding-block: 7px;
+  }
+}
+@media (max-width: 360px) {
+  #home .pill {
+    font-size: 12px;
+    padding: 10px;
+  }
+  .fast {
+    font-size: 11px;
+  }
+}
+.poster,
+.cover {
+  width: 100%;
+}
+.poster img,
+.cover img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16/9;
+}
+.playing .deskTrack {
+  display: contents;
+}
+@media (prefers-reduced-motion: no-preference) and (min-height: 570px) {
+  #works:not(.playing) .deskTrack {
+    height: 235svh;
+  }
+  #works:not(.playing) .desk {
+    position: sticky;
+    top: 0;
+  }
+  #works:not(.playing) #cases {
+    position: relative;
+    margin-top: -20svh;
+  }
+}
+#works:not(.playing) #cases {
+  background: linear-gradient(
+    #ff9bcb 0 34%,
+    #85ddff 34% 61%,
+    #cabaff 61% 90%,
+    #a1f5ca 90%
+  );
+}
+@media (max-width: 800px) {
+  .gate {
+    top: auto;
+    height: 100svh;
+  }
+  .inside {
+    font-size: min(12vw, 9svh);
+  }
+  #home {
+    padding-top: 104px;
+  }
+  .lead p {
+    margin-top: calc(min(89vw, 49vh) + 14px);
+  }
+  #home .stage {
+    top: calc(109px + 51vw);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .plane {
+    display: none;
+  }
+  .swing {
+    cursor: pointer;
+  }
+}
+.logo {
+  filter: none;
+}
+.logo.compact {
+  border-radius: 36px;
+  background: #fff9eade;
+  padding: 0.15em 0.38em;
+  box-shadow:
+    inset 1px 1px 3px white,
+    0 3px 14px #1116371a;
+  backdrop-filter: blur(15px);
+  font-size: clamp(28px, 3vw, 50px);
+}
+.logo.compact strong {
+  font-size: clamp(12px, 1.2vw, 22px);
+}
+.logo.light {
+  color: white;
+  background: #111637ad;
+}
+.tear {
+  height: clamp(218px, 32vw, 555px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4vw;
+}
+.tear span {
+  top: 37%;
+  left: 0;
+}
+.tear figure {
+  position: relative;
+  width: 22%;
+  padding: 0.65vw;
+  margin: 0;
+  background: #fffdf5;
+  box-shadow: 0 8px 18px #50152443;
+  rotate: -10deg;
+}
+.tear figure:nth-of-type(2) {
+  rotate: 7deg;
+}
+.tear figure:nth-of-type(3) {
+  rotate: -5deg;
+}
+.tear img {
+  aspect-ratio: 1.42;
+  object-fit: cover;
+}
+.tear figcaption {
+  font: clamp(16px, 2.3vw, 40px) "Gochi Hand";
+  text-align: center;
+  padding: 0.3em 0 0.05em;
+}
+.boom {
+  isolation: isolate;
+}
+.boom:before,
+.boom:after {
+  content: "";
+  position: absolute;
+  width: 110%;
+  height: 30%;
+  top: -19%;
+  background: #b8adff;
+  z-index: 1;
+  border-radius: 50%;
+}
+.boom:after {
+  top: auto;
+  bottom: -19%;
+  background: #ff683e;
+}
+@media (max-width: 800px) {
+  .tear figure {
+    width: 27%;
+    padding: 1vw;
+  }
+  .logo.compact strong {
+    display: none;
+  }
+  .logo.compact {
+    padding: 0.18em 0.35em;
+  }
+}
+/* The cutout above the laptop must pass clicks through until a case opens. */
+.playing #cases {
+  pointer-events: none;
+}
+.playing .case:not([inert]) {
+  pointer-events: auto;
+}

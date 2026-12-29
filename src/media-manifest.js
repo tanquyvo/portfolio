@@ -4,369 +4,341 @@ const rawMediaManifest = {
     "koko-krunch": [
       {
         "src": "/assets/projects/decks/koko-krunch/01.webp",
-        "label": "Cover page"
+        "label": "Strawberry launch"
       },
       {
         "src": "/assets/projects/decks/koko-krunch/02.webp",
-        "label": "Executive summary"
+        "label": "Launch proposal"
       },
       {
         "src": "/assets/projects/decks/koko-krunch/03.webp",
-        "label": "Category Analysis"
+        "label": "Vietnam’s cereal market"
       },
       {
         "src": "/assets/projects/decks/koko-krunch/04.webp",
-        "label": "Category Analysis (2)"
+        "label": "Competitors"
       },
       {
         "src": "/assets/projects/decks/koko-krunch/05.webp",
-        "label": "Consumer Analysis"
+        "label": "Barriers to trial"
       },
       {
         "src": "/assets/projects/decks/koko-krunch/06.webp",
-        "label": "Consumer Analysis (2)"
+        "label": "The mindful nurturer"
       },
       {
         "src": "/assets/projects/decks/koko-krunch/07.webp",
-        "label": "Consumer Analysis (3)"
+        "label": "The breakfast dilemma"
       },
       {
         "src": "/assets/projects/decks/koko-krunch/08.webp",
-        "label": "SOG"
+        "label": "Growth opportunity"
       },
       {
         "src": "/assets/projects/decks/koko-krunch/09.webp",
-        "label": "Marketing"
+        "label": "Marketing plan"
       },
       {
         "src": "/assets/projects/decks/koko-krunch/10.webp",
-        "label": "Sales"
+        "label": "Sales channels"
       },
       {
         "src": "/assets/projects/decks/koko-krunch/11.webp",
-        "label": "Sales (2)"
+        "label": "Channel mix"
       },
       {
         "src": "/assets/projects/decks/koko-krunch/12.webp",
-        "label": "Sales (3)"
+        "label": "Retail activation"
       },
       {
         "src": "/assets/projects/decks/koko-krunch/13.webp",
-        "label": "HR"
+        "label": "Hiring plan"
       },
       {
         "src": "/assets/projects/decks/koko-krunch/14.webp",
-        "label": "HR (2)"
+        "label": "Hiring funnel"
       },
       {
         "src": "/assets/projects/decks/koko-krunch/15.webp",
-        "label": "SC"
+        "label": "Supply risks"
       },
       {
         "src": "/assets/projects/decks/koko-krunch/16.webp",
-        "label": "SC (2)"
+        "label": "Production schedule"
       },
       {
         "src": "/assets/projects/decks/koko-krunch/17.webp",
-        "label": "SC (3)"
+        "label": "Risk mitigation"
       },
       {
         "src": "/assets/projects/decks/koko-krunch/18.webp",
-        "label": "SC (4)"
+        "label": "Supply commitments"
       },
       {
         "src": "/assets/projects/decks/koko-krunch/19.webp",
-        "label": "Phase 1"
+        "label": "Awareness"
       },
       {
         "src": "/assets/projects/decks/koko-krunch/20.webp",
-        "label": "Phase 2"
+        "label": "Consideration"
       },
       {
         "src": "/assets/projects/decks/koko-krunch/21.webp",
-        "label": "Phase 2 (2)"
+        "label": "Purchase and repeat"
       },
       {
         "src": "/assets/projects/decks/koko-krunch/22.webp",
-        "label": "Fin"
+        "label": "Budget allocation"
       },
       {
         "src": "/assets/projects/decks/koko-krunch/23.webp",
-        "label": "Fin (2)"
+        "label": "Financial model"
       },
       {
         "src": "/assets/projects/decks/koko-krunch/24.webp",
-        "label": "9"
+        "label": "Two-year strategy"
       },
       {
         "src": "/assets/projects/decks/koko-krunch/25.webp",
-        "label": "19"
+        "label": "Retention"
       },
       {
         "src": "/assets/projects/decks/koko-krunch/26.webp",
-        "label": "26"
+        "label": "Cost structure"
       },
       {
         "src": "/assets/projects/decks/koko-krunch/27.webp",
-        "label": "27"
-      },
-      {
-        "src": "/assets/projects/decks/koko-krunch/28.webp",
-        "label": "28"
-      },
-      {
-        "src": "/assets/projects/decks/koko-krunch/29.webp",
-        "label": "29"
-      },
-      {
-        "src": "/assets/projects/decks/koko-krunch/30.webp",
-        "label": "30"
-      },
-      {
-        "src": "/assets/projects/decks/koko-krunch/31.webp",
-        "label": "31"
+        "label": "Closing"
       },
       {
         "src": "/assets/projects/decks/koko-krunch/32.webp",
-        "label": "33"
+        "label": "Sources"
       }
     ],
     "babe-digital-creatory": [
       {
         "src": "/assets/projects/decks/babe-digital-creatory/01.webp",
-        "label": "1"
+        "label": "BABÉ STOP AKN"
       },
       {
         "src": "/assets/projects/decks/babe-digital-creatory/02.webp",
-        "label": "2"
+        "label": "Campaign proposal"
       },
       {
         "src": "/assets/projects/decks/babe-digital-creatory/03.webp",
-        "label": "3"
+        "label": "Skincare market"
       },
       {
         "src": "/assets/projects/decks/babe-digital-creatory/04.webp",
-        "label": "4"
+        "label": "How Gen Z shops"
       },
       {
         "src": "/assets/projects/decks/babe-digital-creatory/05.webp",
-        "label": "5"
+        "label": "Competitors"
       },
       {
         "src": "/assets/projects/decks/babe-digital-creatory/06.webp",
-        "label": "6"
+        "label": "Brand analysis"
       },
       {
         "src": "/assets/projects/decks/babe-digital-creatory/07.webp",
-        "label": "7"
+        "label": "Growth opportunity"
       },
       {
         "src": "/assets/projects/decks/babe-digital-creatory/08.webp",
-        "label": "8"
+        "label": "Audience segments"
       },
       {
         "src": "/assets/projects/decks/babe-digital-creatory/09.webp",
-        "label": "9"
+        "label": "Skin concerns"
       },
       {
         "src": "/assets/projects/decks/babe-digital-creatory/10.webp",
-        "label": "10"
+        "label": "Trust and reassurance"
       },
       {
         "src": "/assets/projects/decks/babe-digital-creatory/11.webp",
-        "label": "11"
+        "label": "The brand’s role"
       },
       {
         "src": "/assets/projects/decks/babe-digital-creatory/12.webp",
-        "label": "12"
+        "label": "Creative idea"
       },
       {
         "src": "/assets/projects/decks/babe-digital-creatory/13.webp",
-        "label": "13"
+        "label": "Campaign calendar"
       },
       {
         "src": "/assets/projects/decks/babe-digital-creatory/14.webp",
-        "label": "14"
+        "label": "First impressions"
       },
       {
         "src": "/assets/projects/decks/babe-digital-creatory/15.webp",
-        "label": "15"
+        "label": "14-day diary"
       },
       {
         "src": "/assets/projects/decks/babe-digital-creatory/16.webp",
-        "label": "16"
-      },
-      {
-        "src": "/assets/projects/decks/babe-digital-creatory/17.webp",
-        "label": "17"
+        "label": "Product trial"
       },
       {
         "src": "/assets/projects/decks/babe-digital-creatory/18.webp",
-        "label": "18"
+        "label": "Sources"
       },
       {
         "src": "/assets/projects/decks/babe-digital-creatory/19.webp",
-        "label": "19"
+        "label": "Closing"
       }
     ],
     "huda-ice-twist": [
       {
         "src": "/assets/projects/decks/huda-ice-twist/01.webp",
-        "label": "1"
+        "label": "Huda Ice Twist"
       },
       {
         "src": "/assets/projects/decks/huda-ice-twist/02.webp",
-        "label": "2"
+        "label": "Campaign proposal"
       },
       {
         "src": "/assets/projects/decks/huda-ice-twist/03.webp",
-        "label": "3"
+        "label": "Beer in Vietnam"
       },
       {
         "src": "/assets/projects/decks/huda-ice-twist/04.webp",
-        "label": "4"
+        "label": "Price and flavour"
       },
       {
         "src": "/assets/projects/decks/huda-ice-twist/05.webp",
-        "label": "5"
+        "label": "Competitive landscape"
       },
       {
         "src": "/assets/projects/decks/huda-ice-twist/06.webp",
-        "label": "6"
+        "label": "Audience and barriers"
       },
       {
         "src": "/assets/projects/decks/huda-ice-twist/07.webp",
-        "label": "7"
+        "label": "A night to remember"
       },
       {
         "src": "/assets/projects/decks/huda-ice-twist/08.webp",
-        "label": "8"
-      },
-      {
-        "src": "/assets/projects/decks/huda-ice-twist/09.webp",
-        "label": "9"
+        "label": "Customer journey"
       },
       {
         "src": "/assets/projects/decks/huda-ice-twist/10.webp",
-        "label": "10"
+        "label": "Awareness"
       },
       {
         "src": "/assets/projects/decks/huda-ice-twist/11.webp",
-        "label": "11"
+        "label": "Engagement"
       },
       {
         "src": "/assets/projects/decks/huda-ice-twist/12.webp",
-        "label": "12"
+        "label": "Repeat purchase"
       },
       {
         "src": "/assets/projects/decks/huda-ice-twist/13.webp",
-        "label": "13"
-      },
-      {
-        "src": "/assets/projects/decks/huda-ice-twist/14.webp",
-        "label": "14"
+        "label": "Sources"
       },
       {
         "src": "/assets/projects/decks/huda-ice-twist/15.webp",
-        "label": "15"
+        "label": "Closing"
       }
     ],
     "scentie-ecommerce": [
       {
         "src": "/assets/projects/decks/scentie-ecommerce/01.webp",
-        "label": "1"
+        "label": "SCENTIE fragrance patches"
       },
       {
         "src": "/assets/projects/decks/scentie-ecommerce/02.webp",
-        "label": "2"
+        "label": "Contents"
       },
       {
         "src": "/assets/projects/decks/scentie-ecommerce/03.webp",
-        "label": "3"
+        "label": "Market overview"
       },
       {
         "src": "/assets/projects/decks/scentie-ecommerce/04.webp",
-        "label": "4"
+        "label": "Fragrance market"
       },
       {
         "src": "/assets/projects/decks/scentie-ecommerce/05.webp",
-        "label": "5"
+        "label": "Market opportunity"
       },
       {
         "src": "/assets/projects/decks/scentie-ecommerce/06.webp",
-        "label": "6"
+        "label": "Wear your mood"
       },
       {
         "src": "/assets/projects/decks/scentie-ecommerce/07.webp",
-        "label": "7"
+        "label": "Five scents"
       },
       {
         "src": "/assets/projects/decks/scentie-ecommerce/08.webp",
-        "label": "8"
+        "label": "Research approach"
       },
       {
         "src": "/assets/projects/decks/scentie-ecommerce/09.webp",
-        "label": "9"
+        "label": "113 survey responses"
       },
       {
         "src": "/assets/projects/decks/scentie-ecommerce/10.webp",
-        "label": "10"
+        "label": "Purchase intent and pricing"
       },
       {
         "src": "/assets/projects/decks/scentie-ecommerce/11.webp",
-        "label": "11"
+        "label": "Target customer"
       },
       {
         "src": "/assets/projects/decks/scentie-ecommerce/12.webp",
-        "label": "12"
+        "label": "Sales channels"
       },
       {
         "src": "/assets/projects/decks/scentie-ecommerce/13.webp",
-        "label": "13"
+        "label": "Pricing and bundles"
       },
       {
         "src": "/assets/projects/decks/scentie-ecommerce/14.webp",
-        "label": "14"
+        "label": "Operating costs"
       },
       {
         "src": "/assets/projects/decks/scentie-ecommerce/15.webp",
-        "label": "15"
+        "label": "Marketing and technology"
       },
       {
         "src": "/assets/projects/decks/scentie-ecommerce/16.webp",
-        "label": "16"
+        "label": "Campaign concept"
       },
       {
         "src": "/assets/projects/decks/scentie-ecommerce/17.webp",
-        "label": "17"
+        "label": "Launch calendar"
       },
       {
         "src": "/assets/projects/decks/scentie-ecommerce/18.webp",
-        "label": "18"
+        "label": "Teaser"
       },
       {
         "src": "/assets/projects/decks/scentie-ecommerce/19.webp",
-        "label": "19"
+        "label": "Social commerce"
       },
       {
         "src": "/assets/projects/decks/scentie-ecommerce/20.webp",
-        "label": "20"
+        "label": "Sampling and offers"
       },
       {
         "src": "/assets/projects/decks/scentie-ecommerce/21.webp",
-        "label": "21"
+        "label": "Store architecture"
       },
       {
         "src": "/assets/projects/decks/scentie-ecommerce/22.webp",
-        "label": "22"
+        "label": "Technology roadmap"
       },
       {
         "src": "/assets/projects/decks/scentie-ecommerce/23.webp",
-        "label": "23"
+        "label": "Recommendations"
       },
       {
         "src": "/assets/projects/decks/scentie-ecommerce/24.webp",
-        "label": "24"
+        "label": "Closing"
       }
     ]
   },
@@ -374,59 +346,59 @@ const rawMediaManifest = {
     "cmo-2025": [
       {
         "src": "/assets/experience/outcomes/cmo-2025/01.webp",
-        "label": "Outcome page 1"
+        "label": "CMO 2025"
       },
       {
         "src": "/assets/experience/outcomes/cmo-2025/02.webp",
-        "label": "Outcome page 2"
+        "label": "Planning worksheet"
       },
       {
         "src": "/assets/experience/outcomes/cmo-2025/03.webp",
-        "label": "Outcome page 3"
+        "label": "Badges and lanyard"
       },
       {
         "src": "/assets/experience/outcomes/cmo-2025/04.webp",
-        "label": "Outcome page 4"
+        "label": "Certificates"
       }
     ],
     "kpsnd-2025": [
       {
         "src": "/assets/experience/outcomes/kpsnd-2025/01.webp",
-        "label": "Outcome page 1"
+        "label": "Welcome event"
       },
       {
         "src": "/assets/experience/outcomes/kpsnd-2025/02.webp",
-        "label": "Outcome page 2"
+        "label": "Planning worksheet"
       },
       {
         "src": "/assets/experience/outcomes/kpsnd-2025/03.webp",
-        "label": "Outcome page 3"
+        "label": "Certificate and badge"
       },
       {
         "src": "/assets/experience/outcomes/kpsnd-2025/04.webp",
-        "label": "Outcome page 4"
+        "label": "Mascot design"
       }
     ],
     "cmo-2026": [
       {
         "src": "/assets/experience/outcomes/cmo-2026/01.webp",
-        "label": "Outcome page 1"
+        "label": "CMO 2026"
       },
       {
         "src": "/assets/experience/outcomes/cmo-2026/02.webp",
-        "label": "Outcome page 2"
+        "label": "Planning worksheet"
       },
       {
         "src": "/assets/experience/outcomes/cmo-2026/03.webp",
-        "label": "Outcome page 3"
+        "label": "Badges and stickers"
       },
       {
         "src": "/assets/experience/outcomes/cmo-2026/04.webp",
-        "label": "Outcome page 4"
+        "label": "Prize board and cap"
       },
       {
         "src": "/assets/experience/outcomes/cmo-2026/05.webp",
-        "label": "Outcome page 5"
+        "label": "Awards and lanyard"
       }
     ]
   },

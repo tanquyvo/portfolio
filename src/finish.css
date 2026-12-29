@@ -1,0 +1,658 @@
+/* A portrait on the masthead, a handful of actual decks on the shortcut. */
+.logo img {
+  width: clamp(44px, 4.4vw, 72px);
+  height: auto;
+  border-radius: 50%;
+  rotate: -7deg;
+  transition: rotate 0.25s;
+}
+.logo:hover img {
+  rotate: 8deg;
+}
+.logo.compact {
+  padding: 5px 18px 5px 5px;
+}
+.logo.compact img {
+  width: clamp(38px, 3.5vw, 52px);
+}
+.inside {
+  font-size: min(8.7vw, 12svh);
+}
+.fast,
+.stop .quiz,
+.ticket .actions .planning,
+.deckLink {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.65em;
+  vertical-align: middle;
+  padding: 0 1.18em;
+  min-height: 3.45em;
+  border: none;
+  text-decoration: none;
+  line-height: 1.15;
+  background: var(--paper);
+  border-radius: 3em;
+  transition:
+    transform 0.25s,
+    background 0.25s;
+}
+.fast {
+  margin-left: 10px;
+  background: #ffffff91;
+  gap: 0.85em;
+}
+.lead .pill {
+  vertical-align: middle;
+}
+.flick {
+  display: grid;
+  place-items: center;
+  width: 2.25em;
+  height: 2em;
+}
+.flick img {
+  grid-area: 1/1;
+  border-radius: 3px;
+  box-shadow: 0 1px 4px #11163742;
+  transition: transform 0.3s;
+}
+.flick img:first-child {
+  transform: translate(-15%, -16%) rotate(-17deg);
+}
+.flick img:last-child {
+  transform: translate(14%, 18%) rotate(12deg);
+}
+.fast:hover .flick img:first-child {
+  transform: translate(-22%, -45%) rotate(-28deg);
+}
+.fast:hover .flick img:last-child {
+  transform: translate(24%, 39%) rotate(24deg);
+}
+.stop .quiz,
+.ticket .actions .planning {
+  border-radius: 6px;
+  min-height: 3em;
+  background:
+    linear-gradient(45deg, #ffd028 50%, transparent 51%) top right / 1em 1em
+      no-repeat,
+    var(--paper);
+  clip-path: polygon(0 0, calc(100% - 1em) 0, 100% 1em, 100% 100%, 0 100%);
+}
+.stop .quiz {
+  margin-top: 1.2em;
+  rotate: -2deg;
+}
+.quiz svg,
+.planning svg,
+.thinking svg {
+  width: 1.4em;
+  height: 1.4em;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.9;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+}
+.fast:hover,
+.stop .quiz:hover,
+.ticket .actions .planning:hover,
+.deckLink:hover {
+  transform: translateY(-3px) rotate(2deg);
+  background-color: white;
+}
+.zip {
+  height: clamp(165px, 18vw, 340px);
+  background: linear-gradient(177deg, #ffda18 55%, #b8adff 55%);
+}
+.rail {
+  position: absolute;
+  display: grid;
+  place-items: center;
+  top: 55%;
+  translate: 0 -50%;
+  width: 104%;
+  rotate: -3deg;
+  grid-template: 100% / 100%;
+  height: clamp(12px, 1.5vw, 26px);
+  background:
+    repeating-linear-gradient(
+        90deg,
+        var(--ink) 0 0.52em,
+        transparent 0.52em 1em
+      )
+      0 top / 100% 55% no-repeat,
+    repeating-linear-gradient(
+        90deg,
+        transparent 0 0.52em,
+        var(--ink) 0.52em 1em
+      )
+      0 bottom / 100% 55% no-repeat;
+  font-size: clamp(10px, 1.2vw, 20px);
+  border-block: 3px solid;
+}
+.slider {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 46%;
+  height: 100%;
+  min-height: 0;
+  grid-area: 1/1;
+  padding-right: clamp(58px, 11vw, 185px);
+}
+.slider span {
+  position: relative;
+  white-space: nowrap;
+  color: var(--paper);
+  font: clamp(19px, 3.2vw, 62px)/1 Anton;
+  padding: 0.32em 0.6em;
+  border-radius: 0.16em;
+  background: var(--ink);
+  outline: 1px dashed #fff8e695;
+  outline-offset: -0.12em;
+}
+.slider img {
+  position: absolute;
+  top: 50%;
+  left: calc(100% + 0.62em);
+  width: clamp(104px, 15vw, 255px);
+  translate: -34% -39%;
+  filter: drop-shadow(1px 6px 5px #11163733);
+}
+@media (max-width: 640px) {
+  .slider {
+    width: 30%;
+    padding-right: 13vw;
+  }
+  .slider img {
+    width: 25vw;
+    left: calc(100% + 0.86em);
+  }
+  .slider span {
+    font-size: clamp(16px, 4.5vw, 22px);
+  }
+}
+#events h2 span {
+  color: #cc0000;
+}
+#cases .case article > small {
+  font-size: clamp(12px, 1vw, 15px);
+  line-height: 1.4;
+  opacity: 0.76;
+}
+.playing #cases .case article > small {
+  font-size: clamp(12px, min(1.02vw, 1.8svh), 15px);
+}
+/* Campaign art and event contact prints */
+.campaign,
+.eventPortrait {
+  display: block;
+  overflow: hidden;
+  border-radius: clamp(10px, 1.2vw, 22px);
+}
+.brandLine {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  text-align: left;
+  gap: 12px;
+  margin-top: 16px;
+  font: 400 clamp(14px, 1.25vw, 20px)/1.4 "Be Vietnam Pro";
+}
+.brandLine b {
+  display: block;
+  font: clamp(25px, 2.45vw, 44px)/1.12 Anton;
+  text-transform: uppercase;
+  margin-bottom: 5px;
+}
+.brandLine small {
+  margin: 0;
+  white-space: nowrap;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font: 700 clamp(12px, 1vw, 16px) "Be Vietnam Pro";
+}
+.brandLine svg {
+  width: 1.45em;
+  height: 1.45em;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+}
+.cover:hover .campaign img {
+  transform: scale(1.025);
+}
+#events .ticket {
+  border: none;
+  box-shadow: none;
+  background: none;
+  padding: 0;
+  gap: 5vw;
+  grid-template-columns: 1fr 1.12fr;
+}
+#events .ticket + .ticket {
+  padding-top: 6vw;
+  border-top: 1px solid #11163744;
+  border-radius: 0;
+}
+.eventPhotos {
+  width: 100%;
+  display: grid;
+  grid-template-columns: 3.65fr 1fr;
+  gap: 3%;
+  align-items: center;
+}
+.eventPortrait img {
+  height: auto;
+}
+/* Reserve each event portrait's natural height before lazy loading. */
+.ticket:nth-child(1) .eventPortrait img { aspect-ratio: auto 1 / 1; }
+.ticket:nth-child(2) .eventPortrait img { aspect-ratio: auto 3 / 4; }
+.ticket:nth-child(3) .eventPortrait img { aspect-ratio: auto 1800 / 2052; }
+.eventStrip {
+  display: grid;
+  gap: clamp(6px, 0.85vw, 16px);
+  justify-items: center;
+}
+.eventStrip img {
+  width: 100%;
+  aspect-ratio: 1.38;
+  object-fit: cover;
+  border-radius: 8px;
+  transition: transform 0.3s;
+}
+.eventStrip span {
+  font: clamp(14px, 1.35vw, 23px)/1 "Gochi Hand";
+  rotate: -5deg;
+}
+.eventPhotos:hover .eventStrip img:nth-child(odd) {
+  transform: rotate(5deg);
+}
+.eventPhotos:hover .eventStrip img:nth-child(2) {
+  transform: rotate(-6deg);
+}
+.passNum {
+  display: inline-block;
+  font: 1.6em/1 "Gochi Hand";
+  color: #263ee1;
+  rotate: -6deg;
+  margin-right: 0.45em;
+  vertical-align: middle;
+}
+.ticket h3 {
+  margin-top: 0.45em;
+}
+.ticket .stats {
+  margin: 1.3em 0;
+}
+.ticket .actions .planning {
+  background-color: white;
+  rotate: -2deg;
+}
+.ticket .actions .planning:hover {
+  background-color: #c7ffda;
+}
+
+/* The cover defines the dimensions of the deck button, even on short screens. */
+#cases .case .poster {
+  display: block;
+  margin: 0 auto;
+  overflow: hidden;
+  border-radius: clamp(8px, 1vw, 18px);
+  box-shadow: 0 9px 28px #21133a19;
+}
+.playing .poster {
+  width: min(100%, 67.55svh);
+}
+#cases .poster img {
+  width: 100%;
+  height: auto;
+  max-height: none;
+  aspect-ratio: auto 16 / 9;
+  display: block;
+}
+#cases .case .visual > img.object {
+  left: auto;
+  right: 0;
+  top: auto;
+  bottom: -2%;
+  width: 14%;
+  height: 18%;
+}
+.case article > b {
+  border: 0;
+}
+.case article > b:before {
+  content: "";
+  display: inline-block;
+  width: 0.57em;
+  height: 0.57em;
+  border-radius: 50%;
+  margin-right: 0.42em;
+  background: currentColor;
+  vertical-align: 0.08em;
+}
+.case .thinking {
+  gap: 0.65em;
+  padding: 1em 1.36em;
+}
+.thinking svg {
+  color: var(--lime);
+  width: 1.65em;
+  height: 1.65em;
+}
+.deckLink {
+  background: #ffffff85;
+  padding-inline: 1em;
+}
+.thinkingPage > span {
+  font: 26px "Gochi Hand";
+  color: var(--blue);
+}
+.thinkingPage dl {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 1.35em 2em;
+  line-height: 1.55;
+  margin: 1.8em auto;
+}
+.thinkingPage dt {
+  font-weight: bold;
+  color: var(--blue);
+}
+.thinkingPage dd {
+  margin: 0;
+  max-width: 64ch;
+}
+
+/* Project index */
+dialog:has(.pick) {
+  padding: clamp(22px, 3.25vw, 48px);
+}
+#content .pick h3 {
+  font-size: clamp(36px, min(6vw, 9dvh), 86px);
+  margin-bottom: 0.44em;
+}
+.catalog {
+  clear: both;
+  display: grid;
+  grid-template-columns: 1.07fr 1fr;
+  gap: 4%;
+  align-items: center;
+}
+.workIndex {
+  display: grid;
+}
+.workIndex button {
+  position: relative;
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: 1em;
+  padding: clamp(14px, 2.55dvh, 30px) 0.65em;
+  text-align: left;
+  border-top: 1px solid #11163740;
+  isolation: isolate;
+}
+.workIndex button:last-child {
+  border-bottom: 1px solid #11163740;
+}
+.workIndex img {
+  display: none;
+}
+.workIndex button:before {
+  content: "";
+  position: absolute;
+  inset: 5px -3px;
+  border-radius: 8px;
+  background: var(--caseTone);
+  z-index: -1;
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.22s;
+}
+.workIndex button.chosen:before {
+  transform: scaleX(1) rotate(-1deg);
+}
+.folioNo {
+  font: 23px "Gochi Hand";
+  rotate: -7deg;
+}
+.entry {
+  font: clamp(19px, 2.1vw, 32px)/1.18 Anton;
+}
+.entry small {
+  display: block;
+  margin-top: 6px;
+  font: 700 clamp(11px, 1vw, 14px) "Be Vietnam Pro";
+}
+.go {
+  font: 28px Arial;
+  transition: transform 0.2s;
+}
+.chosen .go {
+  transform: translateX(3px);
+}
+.sample figure {
+  margin: 0;
+  padding: 8% 7% 6%;
+  background: var(--caseTone);
+  border-radius: 20px;
+  position: relative;
+}
+.previewCase {
+  display: block;
+  width: 100%;
+}
+.sample .feature {
+  border-radius: 7px;
+  rotate: -3deg;
+  box-shadow: 0 8px 16px #11163717;
+}
+.sample figure > img {
+  position: absolute;
+  width: 20%;
+  right: -3%;
+  bottom: 10%;
+  rotate: 13deg;
+}
+.sample figcaption {
+  margin: 8% 9% 0 0;
+  font: clamp(19px, 2vw, 30px)/1.04 "Gochi Hand";
+  text-wrap: balance;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .sample figure:not([hidden]) img {
+    animation: unfold 0.28s cubic-bezier(0.2, 0.76, 0.35, 1.4);
+  }
+  @keyframes unfold {
+    from {
+      transform: translateY(5%) rotate(4deg) scale(0.93);
+    }
+  }
+}
+@media (max-width: 800px) {
+  .logo.compact {
+    padding: 3px;
+  }
+  .inside {
+    font-size: 11.5vw;
+  }
+  .fast {
+    margin-left: 4px;
+    font-size: clamp(11px, 3vw, 14px);
+    min-height: 48px;
+    padding-inline: 0.9em;
+  }
+  .stop .quiz {
+    font-size: 13px;
+    min-height: 2.7em;
+    margin-top: 0.6em;
+  }
+  .brandLine {
+    margin-top: 10px;
+  }
+  #agency {
+    gap: 28px;
+  }
+  #events .ticket {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+  #events .ticket + .ticket {
+    padding-top: 40px;
+  }
+  .ticket .actions,
+  .case .actions {
+    gap: 10px;
+    font-size: clamp(12px, 3.4vw, 15px);
+  }
+  .ticket .actions .pill {
+    font-size: inherit;
+  }
+  .case {
+    gap: 30px;
+  }
+  .thinkingPage dl {
+    display: block;
+    margin: 1em 0;
+  }
+  .thinkingPage dd {
+    margin: 0.25em 0 1em;
+  }
+  .catalog {
+    display: block;
+  }
+  .sample,
+  .folioNo {
+    display: none;
+  }
+  .workIndex button {
+    gap: 12px;
+    padding: clamp(14px, 2.8dvh, 25px) 6px;
+  }
+  .workIndex img {
+    display: block;
+    width: clamp(58px, 17vw, 110px);
+    border-radius: 4px;
+  }
+  .entry {
+    font-size: clamp(17px, 5vw, 25px);
+  }
+  .go {
+    font-size: 22px;
+  }
+}
+@media (max-width: 380px) {
+  .fast {
+    min-height: 42px;
+    padding-inline: 0.7em;
+  }
+  .flick {
+    width: 1.8em;
+  }
+  .workIndex button {
+    gap: 8px;
+  }
+}
+
+.case h2 {
+  text-wrap: balance;
+}
+#cases .case article {
+  min-width: 0;
+}
+#cases .case .visual {
+  min-width: 0;
+}
+.ticket .eventPortrait {
+  align-self: center;
+}
+.ticket:not(:first-child) .eventPhotos {
+  grid-template-columns: 3.1fr 1fr;
+}
+.ticket:not(:first-child) .eventStrip img {
+  aspect-ratio: 1.05;
+}
+@media (max-width: 355px) {
+  .lead .fast {
+    margin-left: 0;
+  }
+  .lead .flick {
+    display: none;
+  }
+  .case .actions,
+  .ticket .actions {
+    gap: 6px;
+  }
+  .case .thinking,
+  .ticket .actions .pill,
+  .ticket .actions .planning {
+    padding-inline: 1em;
+  }
+}
+/* Keep every team together and preserve the grouping by five. */
+.crew {
+  gap: min(4px, 0.26vw);
+  flex-wrap: nowrap;
+}
+.crew i {
+  width: min(0.9vw, 14px);
+}
+.sample figcaption {
+  min-height: 2.1em;
+}
+.playing #koko-krunch h2 {
+  font-size: min(4.94vw, 7.3svh);
+}
+@media (max-width: 800px) {
+  .crew {
+    gap: 0.55vw;
+  }
+  .crew i {
+    width: 2vw;
+  }
+  #koko-krunch .world i:nth-child(2) {
+    left: -6%;
+  }
+  #koko-krunch .world i:nth-child(3) {
+    top: 97%;
+  }
+  #koko-krunch .world img:nth-child(4) {
+    left: 97%;
+  }
+}
+@media (max-width: 480px) and (max-height: 800px) {
+  #home {
+    --mini-size: clamp(47vw, calc(100svh - 56vw - 246px), 86vw);
+    padding-top: 96px;
+    padding-bottom: 32px;
+  }
+  #quip {
+    right: calc(50% - 44vw);
+    top: 10%;
+    font-size: clamp(13px, 4vw, 16px);
+    max-width: 32vw;
+  }
+  #quip svg {
+    width: 48%;
+    left: 0;
+  }
+  #home .stage {
+    width: var(--mini-size);
+    top: calc(98px + 51vw);
+  }
+  .lead p {
+    margin-top: calc(var(--mini-size) + 10px);
+  }
+}
+@media (max-width: 355px) {
+  #content .pick h3 {
+    font-size: 29px;
+  }
+}

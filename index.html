@@ -1,874 +1,343 @@
 <!doctype html>
 <html lang="en">
-<head>
-<meta charset="utf-8"/>
-<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
-<meta content="#e8f3ff" name="theme-color"/>
-<meta content="Tan Quy - A Dreaming Realist. Planning-minded Marketer, creative explorer, and maker of things." name="description"/>
-<title>Tan Quy's Portfolio</title>
-<link rel="icon" type="image/png" sizes="256x256" href="%BASE_URL%assets/favicon.png"/>
-<link rel="apple-touch-icon" href="%BASE_URL%assets/favicon.png"/>
-<link href="https://fonts.googleapis.com" rel="preconnect"/>
-<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
-<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&amp;family=Gochi+Hand&amp;family=Righteous&amp;display=swap" rel="stylesheet"/>
-<link href="/src/styles.css" rel="stylesheet"/>
-</head>
-<body>
-<!-- Optical Liquid Glass SVG Refraction Filter -->
-<svg aria-hidden="true" class="liquid-glass-defs" focusable="false" height="0" width="0">
-  <defs>
-    <filter id="liquid-refraction" x="-12%" y="-12%" width="124%" height="124%" color-interpolation-filters="sRGB">
-      <feTurbulence type="fractalNoise" baseFrequency="0.012 0.018" numOctaves="2" seed="7" result="noise"/>
-      <feGaussianBlur in="noise" stdDeviation="2.2" result="softNoise"/>
-      <feDisplacementMap in="SourceGraphic" in2="softNoise" scale="10" xChannelSelector="R" yChannelSelector="G" result="refracted"/>
-    </filter>
-  </defs>
-</svg>
-
-<div aria-hidden="true" class="site-grain"></div>
-<div aria-hidden="true" class="scroll-progress"><span id="scroll-progress-fill"></span></div>
-<div aria-hidden="true" class="playful-cursor" id="playful-cursor"><span class="cursor-label"></span></div>
-
-<header class="site-header glass-surface glass-refract" id="site-header">
-  <a aria-label="Tan Quy home" class="brand-mark magnetic-btn" href="#home" data-cursor="HOME">
-    <img src="%BASE_URL%assets/brand/tan-quy-avatar.png" alt="" width="44" height="44"/>
-  </a>
-  <nav aria-label="Main navigation" class="desktop-nav">
-    <a class="nav-link is-active" href="#home">Home</a>
-    <a class="nav-link" href="#about">About</a>
-    <a class="nav-link" href="#education">Education</a>
-    <a class="nav-link" href="#toolkit">Toolkit</a>
-    <a class="nav-link" href="#experience">Experience</a>
-    <a class="nav-link" href="#works">Works</a>
-    <a class="nav-link" href="#contact">Contact</a>
-  </nav>
-  <a class="header-cta glass-pill magnetic-btn" href="mailto:tanquy.work@gmail.com" data-cursor="SAY HI">Let's talk <span>→</span></a>
-  <button aria-expanded="false" aria-label="Open navigation" class="menu-toggle glass-pill" id="menu-toggle"><span></span><span></span></button>
-</header>
-
-<div aria-hidden="true" class="mobile-menu glass-surface" id="mobile-menu">
-  <button aria-label="Close navigation" class="menu-close glass-pill" id="menu-close">Close <span>×</span></button>
-  <nav aria-label="Mobile navigation">
-    <a href="#home">Home <span>→</span></a>
-    <a href="#about">About <span>→</span></a>
-    <a href="#education">Education <span>→</span></a>
-    <a href="#toolkit">Toolkit <span>→</span></a>
-    <a href="#experience">Experience <span>→</span></a>
-    <a href="#works">Works <span>→</span></a>
-    <a href="#contact">Contact <span>→</span></a>
-  </nav>
-  <p class="hand-note">come say hi!</p>
-</div>
-
-<main>
-<!-- 01. COVER (Cinematic Pinned Scene 1) -->
-<section aria-labelledby="cover-title" class="cover-section" id="home">
-  <div aria-hidden="true" class="pastel-mesh cover-mesh">
-    <span class="mesh-orb orb-sky"></span>
-    <span class="mesh-orb orb-butter"></span>
-    <span class="mesh-orb orb-lavender"></span>
-    <span class="mesh-orb orb-peach"></span>
-  </div>
-  <div aria-hidden="true" class="cover-sun glass-orb"></div>
-  <div aria-hidden="true" class="cover-orbit">
-    <div class="cover-orbit-ring"></div>
-    <div class="cover-orbit-planet"><img alt="" src="%BASE_URL%assets/orbit/orbit-character.png"/></div>
-  </div>
-
-  <!-- Floating Playful Doodles & Interactive Stickers -->
-  <div aria-hidden="true" class="cover-spark cover-spark-one" data-parallax="0.18">✳</div>
-  <div aria-hidden="true" class="cover-spark cover-spark-two" data-parallax="-0.14">✦</div>
-  <div aria-hidden="true" class="cover-doodle-squiggle" data-parallax="0.22">〰</div>
-
-  <div class="cover-content">
-    <p class="cover-kicker glass-pill">A little space for big ideas</p>
-    <h1 class="cover-title" id="cover-title">
-      <span class="kinetic-cover-top">CREATIVE</span>
-      <span class="kinetic-cover-bottom">PORTFOLIO</span>
-    </h1>
-    <p class="cover-welcome">welcome to my world!</p>
-    <div class="cover-cta-row">
-      <a class="scroll-invite glass-pill glass-refract magnetic-btn" href="#about" data-cursor="EXPLORE">
-        <span>Let's get to know each other</span>
-        <i aria-hidden="true">↓</i>
-      </a>
-    </div>
-  </div>
-
-  <button type="button" class="cover-side-sticker sticker-hello glass-surface pop-sticker" data-pop="HELLO!" data-cursor="POP!" aria-label="Playful hello sticker">
-    <span>Hello<br/>there!</span>
-  </button>
-  <button type="button" class="cover-side-sticker sticker-smiley glass-surface pop-sticker" data-pop="☺" data-cursor="POP!" aria-label="Playful smiley sticker">☺</button>
-  <button type="button" class="cover-side-sticker sticker-chaos glass-pill pop-sticker" data-pop="CURIOUS!" data-cursor="POP!" aria-label="Playful chaos sticker">✦ 100% Realist</button>
-</section>
-
-<!-- Kinetic Marquee Ribbon 1 -->
-<div aria-hidden="true" class="kinetic-marquee glass-surface">
-  <div class="marquee-track">
-    <span>STRATEGIC PLANNING ✳ CREATIVE EXECUTION ✦ E-COMMERCE 〰 ACCOUNT &amp; EVENT OPS ✳ DREAMING REALIST ✦</span>
-    <span>STRATEGIC PLANNING ✳ CREATIVE EXECUTION ✦ E-COMMERCE 〰 ACCOUNT &amp; EVENT OPS ✳ DREAMING REALIST ✦</span>
-  </div>
-</div>
-
-<!-- 02. ABOUT (Asymmetric Editorial Collage) -->
-<section aria-labelledby="about-title" class="about-section section-pad" id="about">
-  <div aria-hidden="true" class="pastel-mesh about-mesh">
-    <span class="mesh-orb orb-cream-blue"></span>
-    <span class="mesh-orb orb-cream-peach"></span>
-  </div>
-
-  <div class="about-collage-stage">
-    <div class="about-heading-wrap">
-      <p class="hand-note about-greeting" data-parallax="0.08">nice to meet you!</p>
-      <p class="about-called">They called me...</p>
-      <h2 class="display-heading about-title kinetic-heading" id="about-title">
-        <span class="kinetic-line">A Dreaming</span>
-        <span class="kinetic-line">Realist<span class="accent-dot">.</span></span>
-      </h2>
-    </div>
-
-    <div class="about-mosaic">
-      <div class="portrait-column" data-reveal="">
-        <div class="portrait-frame glass-card glass-refract tilt-card" data-cursor="ME!">
-          <div class="portrait-tape tape-top"></div>
-          <img alt="Portrait of Tan Quy" class="real-portrait" src="%BASE_URL%assets/tan-quy-portrait.png"/>
-          <button type="button" class="portrait-stamp glass-pill pop-sticker" data-pop="YEAH!">That's me!</button>
-        </div>
-        <div class="collage-floating-tag glass-pill" data-parallax="-0.1">
-          <span>📍 Saigon, VN</span>
-        </div>
-        <p class="portrait-caption hand-note">the human behind the ideas →</p>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#c2fa39" />
+    <meta
+      name="description"
+      content="Võ Tấn Quý, aspiring strategic planner in Saigon. Explore my campaigns, client work and events."
+    />
+    <title>TanQuy's Portfolio</title>
+    <link
+      rel="icon"
+      type="image/png"
+      sizes="64x64"
+      href="/mini/mascot-64.png"
+    />
+    <link rel="preload" as="image" href="/mini/jump.webp" />
+  </head>
+  <body>
+    <header>
+      <a href="#home" class="logo" aria-label="Quý home"
+        ><img alt="" width="60" height="60" src="/mini/mascot-192.png" /><strong
+          >Portfolio</strong
+        ></a
+      >
+      <div class="bar glass">
+        <button id="audio" aria-pressed="false">
+          <b class="wave"><i></i><i></i><i></i><i></i><i></i></b
+          ><span>Sound off</span></button
+        ><a href="./cv.html" class="openCV" aria-label="Digital CV"
+          ><svg viewBox="0 0 20 22" aria-hidden="true">
+            <path d="M3 2h9l5 5v13H3Z M12 2v6h5 M7 12h6m-6 4h4" /></svg
+          >CV</a
+        ><button
+          id="menu"
+          aria-haspopup="dialog"
+          aria-controls="panel"
+          aria-expanded="false"
+        >
+          Menu <b class="burger"></b>
+        </button>
       </div>
-
-      <div class="about-right-stack">
-        <div class="about-copy glass-card glass-interactive" data-reveal="">
-          <div class="about-copy-top">
-            <span class="name-highlight glass-pill">Vo Tan Quy</span>
+    </header>
+    <main>
+      <div class="tunnel">
+        <section id="home">
+          <div class="lead">
+            <h1 aria-label="Võ Tấn Quý">
+              <span>VÕ TẤN</span> <span>QUÝ</span>
+            </h1>
+            <div class="tag">A Dreaming Realist.</div>
+            <p>
+              Quý (Andy), aspiring <strong>strategic planner</strong><br />with
+              a staring problem.
+            </p>
+            <button class="fast">
+              <span class="flick" aria-hidden="true"></span>Show me the work
+            </button>
+            <a class="pill" href="#about">Get into my head <span>↓</span></a>
           </div>
-          <p>I’ve always wondered why certain things make people stop and look — from a roadside flyer to a giant billboard over the city. That habit of asking “who is this talking to?” led me into E-Commerce and pulled me toward Marketing, right where strategy meets creative execution.</p>
-          <p>I like digging into a brief, finding the thread that connects people and ideas, and then getting my hands dirty organizing the moving parts until it becomes something real.</p>
-          <div class="about-signoff"><span class="hand-note">that's the dreamer in me</span><span class="signoff-doodle">♡</span></div>
-        </div>
-
-        <div class="about-mini-collage" data-reveal="">
-          <div class="mini-collage-pill glass-surface glass-interactive">
-            <b>Why?</b>
-            <small>Always asking before building</small>
+          <div class="stage">
+            <svg class="orbit" viewBox="0 0 600 500" aria-hidden="true">
+              <path
+                d="M102 382C-123 418 166 194 430 112C767 7 499 305 98 390C26 406 8 379 60 325"
+              />
+            </svg>
+            <button id="mini" aria-label="Poke Mini Quý">
+              <img
+                src="/mini/jump.webp"
+                alt="Mini Quý in a blue bucket hat mid-leap"
+                fetchpriority="high"
+              />
+            </button>
+            <span id="quip" class="note"
+              >Psst. Poke me!<svg viewBox="0 0 95 62">
+                <path
+                  d="M85 2C87 43 22 38 37 15C50 -3 75 51 5 54M18 44L4 54L20 60"
+                /></svg
+            ></span>
+            <div class="spark">✦</div>
+            <div class="spark second">✦</div>
           </div>
-          <div class="mini-collage-pill glass-surface glass-interactive">
-            <b>How?</b>
-            <small>Connecting people, briefs &amp; timelines</small>
-          </div>
-        </div>
+          <div class="location">✳ &nbsp; Saigon, VN</div>
+        </section>
       </div>
-    </div>
-  </div>
-</section>
-
-<!-- 03. EDUCATION (Diagonal Bento + Floating Graduation Collage) -->
-<section aria-labelledby="education-title" class="education-section section-pad" id="education">
-  <div aria-hidden="true" class="pastel-mesh education-mesh">
-    <span class="mesh-orb orb-edu-mint"></span>
-    <span class="mesh-orb orb-edu-sky"></span>
-  </div>
-
-  <div class="education-collage-wrap">
-    <div class="education-section-heading" data-reveal="">
-      <h2 class="display-heading education-title kinetic-heading" id="education-title">
-        <span class="kinetic-line">My</span>
-        <span class="kinetic-line">Education<span class="accent-dot">.</span></span>
-      </h2>
-      <p class="hand-note education-subtitle">where my curiosity found a classroom!</p>
-    </div>
-
-    <div class="education-bento">
-      <div class="education-visual" data-reveal="" aria-label="Tan Quy graduation portrait in a playful glass photo frame">
-        <div class="education-photo-frame glass-card glass-refract tilt-card" aria-hidden="true">
-          <span class="education-photo-frame-sun"></span>
-          <span class="education-photo-frame-spark">✳</span>
+      <section class="pair blue" id="about">
+        <div class="art">
+          <img src="/quy.webp" loading="lazy" alt="Portrait of Quý" /><em
+            class="note"
+            >Still staring, by the way.</em
+          >
         </div>
-        <span class="education-visual-note hand-note" data-parallax="0.12">one step at a time!</span>
-        <img class="education-graduate" src="%BASE_URL%assets/education/tan-quy-graduation-portrait.png" alt="Tan Quy in graduation attire" loading="lazy" decoding="async"/>
-        <span class="education-photo-caption glass-pill">UEH · E-Commerce</span>
-      </div>
-
-      <div class="education-bento-right">
-        <div class="education-info-card glass-card glass-refract glass-interactive" data-reveal="">
-          <div class="education-card-topline">
-            <span>2024 – PRESENT</span>
-            <span class="education-status glass-pill">Currently learning</span>
-          </div>
-          <div class="education-identity-row">
-            <div class="education-degree-copy">
-              <p class="education-institution-label">University of Economics Ho Chi Minh City</p>
-              <h3>Bachelor's Degree<br/><em>in E-Commerce</em></h3>
-            </div>
-            <div class="education-ueh-mark glass-surface">
-              <img src="%BASE_URL%assets/education/ueh-logo.png" alt="University of Economics Ho Chi Minh City logo" loading="lazy" decoding="async"/>
-            </div>
-          </div>
-        </div>
-
-        <div class="education-bento-bottom">
-          <div class="education-gpa-card glass-card glass-interactive pop-sticker" data-pop="3.31!" data-reveal="" data-cursor="GPA">
-            <strong>3.31</strong>
-            <span><b>/ 4.0</b><small>Grade Point Average</small></span>
-          </div>
-          <div class="education-awards-card glass-card glass-interactive" data-reveal="">
-            <span class="education-mini-heading">Honors &amp; Awards</span>
-            <ul>
-              <li><b>Champion</b> — Heading For The Future: Business Management (Season 6)</li>
-              <li><b>Top 100</b> — Heading For The Future: E-Commerce (2025)</li>
-            </ul>
-          </div>
-        </div>
-        <p class="education-footnote hand-note">still taking notes, still asking why →</p>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- 04. TOOLKIT (Cinematic Pinned Scene 2: Alter-Ego Stage + Bento) -->
-<section aria-labelledby="toolkit-title" class="toolkit-section section-pad" id="toolkit">
-  <div aria-hidden="true" class="pastel-mesh toolkit-mesh">
-    <span class="mesh-orb orb-tool-butter"></span>
-    <span class="mesh-orb orb-tool-peach"></span>
-    <span class="mesh-orb orb-tool-lavender"></span>
-  </div>
-
-  <div class="toolkit-stage-layout">
-    <div class="toolkit-pinned-col">
-      <div class="toolkit-heading-copy">
-        <h2 class="display-heading kinetic-heading" id="toolkit-title">
-          <span class="kinetic-line">My Creative</span>
-          <span class="kinetic-line">Toolkit<span class="coral-period">.</span></span>
-        </h2>
-        <p class="hand-note">things I use to make things happen!</p>
-      </div>
-      <div aria-label="Tan Quy mascot, interactive alter ego" class="toolkit-mascot-stage glass-card glass-refract" data-interactive-mascot="true" data-cursor="BOOP!">
-        <span class="mascot-sticker-label hand-note glass-pill">click my alter ego!</span>
-        <span aria-hidden="true" class="mascot-doodle mascot-doodle-one">✦</span>
-        <span aria-hidden="true" class="mascot-doodle mascot-doodle-two">✳</span>
-        <img alt="Tan Quy illustrated mascot surrounded by his personal handwritten traits" class="toolkit-mascot" src="%BASE_URL%assets/tan-quy-mascot.png"/>
-        <span class="mascot-caption hand-note glass-pill">a naughty creative thinker</span>
-      </div>
-    </div>
-
-    <div class="toolkit-bento-col">
-      <article class="toolkit-panel toolkit-panel-1 glass-card glass-refract glass-interactive" data-reveal="">
-        <div class="toolkit-panel-heading"><span class="toolkit-index glass-pill">01</span><h3>Skills</h3></div>
-        <div class="skills-dual-grid">
-          <section class="skill-category-card skill-category-soft glass-surface" aria-labelledby="soft-skills-title">
-            <div class="skill-category-heading">
-              <span class="skill-category-icon" aria-hidden="true">
-                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
-              </span>
-              <div><h4 id="soft-skills-title">Soft Skills</h4><p>how I work with people</p></div>
-            </div>
-            <ul class="skill-category-list">
-              <li>Communication</li>
-              <li>Teamwork &amp; collaboration</li>
-              <li>Stakeholder management</li>
-              <li>Time management</li>
-              <li>Adaptability</li>
-              <li>Risk management</li>
-            </ul>
-          </section>
-          <section class="skill-category-card skill-category-hard glass-surface" aria-labelledby="hard-skills-title">
-            <div class="skill-category-heading">
-              <span class="skill-category-icon" aria-hidden="true">
-                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg>
-              </span>
-              <div><h4 id="hard-skills-title">Hard Skills</h4><p>what I put into action</p></div>
-            </div>
-            <ul class="skill-category-list">
-              <li>Strategic planning</li>
-              <li>Market &amp; consumer research</li>
-              <li>Insight development</li>
-              <li>Campaign &amp; event planning</li>
-              <li>Project coordination</li>
-              <li>Creative briefing</li>
-            </ul>
-          </section>
-        </div>
-      </article>
-
-      <div class="toolkit-bottom-pair">
-        <article class="toolkit-panel toolkit-panel-2 glass-card glass-refract glass-interactive" data-reveal="">
-          <div class="toolkit-panel-heading"><span class="toolkit-index glass-pill">02</span><h3>Tools</h3></div>
-          <p class="tool-group-label">Design &amp; Content</p>
-          <div class="tool-app-grid tool-logo-grid" role="list" aria-label="Design and content applications">
-            <div class="tool-app tool-logo-card glass-surface" role="listitem" title="Canva" aria-label="Canva"><img src="%BASE_URL%assets/tools/canva.png" alt="Canva logo" loading="lazy" decoding="async" draggable="false"/><span class="visually-hidden">Canva</span></div>
-            <div class="tool-app tool-logo-card glass-surface" role="listitem" title="Adobe Photoshop" aria-label="Adobe Photoshop"><img src="%BASE_URL%assets/tools/photoshop.png" alt="Adobe Photoshop logo" loading="lazy" decoding="async" draggable="false"/><span class="visually-hidden">Adobe Photoshop</span></div>
-            <div class="tool-app tool-logo-card glass-surface" role="listitem" title="CapCut" aria-label="CapCut"><img src="%BASE_URL%assets/tools/capcut.png" alt="CapCut logo" loading="lazy" decoding="async" draggable="false"/><span class="visually-hidden">CapCut</span></div>
-          </div>
-          <p class="tool-group-label">Workspace &amp; Productivity</p>
-          <div class="tool-app-grid tool-logo-grid" role="list" aria-label="Workspace and productivity applications">
-            <div class="tool-app tool-logo-card glass-surface" role="listitem" title="Google Workspace" aria-label="Google Workspace"><img src="%BASE_URL%assets/tools/google-workspace.png" alt="Google Workspace logo" loading="lazy" decoding="async" draggable="false"/><span class="visually-hidden">Google Workspace</span></div>
-            <div class="tool-app tool-logo-card glass-surface" role="listitem" title="Microsoft 365" aria-label="Microsoft 365"><img src="%BASE_URL%assets/tools/microsoft-365.png" alt="Microsoft 365 logo" loading="lazy" decoding="async" draggable="false"/><span class="visually-hidden">Microsoft 365</span></div>
-            <div class="tool-app tool-logo-card glass-surface" role="listitem" title="Jira" aria-label="Jira"><img src="%BASE_URL%assets/tools/jira.png" alt="Jira logo" loading="lazy" decoding="async" draggable="false"/><span class="visually-hidden">Jira</span></div>
-          </div>
-          <p class="tool-group-label">Web &amp; Development</p>
-          <div class="tool-app-grid tool-logo-grid" role="list" aria-label="Web and development applications">
-            <div class="tool-app tool-logo-card glass-surface" role="listitem" title="Visual Studio Code" aria-label="Visual Studio Code"><img src="%BASE_URL%assets/tools/vscode.png" alt="Visual Studio Code logo" loading="lazy" decoding="async" draggable="false"/><span class="visually-hidden">Visual Studio Code</span></div>
-            <div class="tool-app tool-logo-card glass-surface" role="listitem" title="WordPress" aria-label="WordPress"><img src="%BASE_URL%assets/tools/wordpress.png" alt="WordPress logo" loading="lazy" decoding="async" draggable="false"/><span class="visually-hidden">WordPress</span></div>
-          </div>
+        <article>
+          <h2>I have a staring problem.</h2>
+          <em class="note">Mostly with ads.</em>
+          <p>
+            A roadside flyer. A giant billboard. A cereal box at the
+            supermarket. I keep wondering who it's for and why anyone would
+            care.
+          </p>
+          <p>
+            Somewhere along the way, I found out there's a job for people who
+            ask these questions.
+          </p>
+          <p>
+            So here I am, studying E-Commerce at UEH and working my way into
+            strategic planning.
+          </p>
         </article>
-
-        <article class="toolkit-panel toolkit-panel-3 glass-card glass-refract glass-interactive" data-reveal="">
-          <div class="toolkit-panel-heading"><span class="toolkit-index glass-pill">03</span><h3>Focus Areas</h3></div>
-          <div class="focus-list">
-            <span class="focus-item glass-surface"><b>01</b>Marketing &amp; Strategic Planning</span>
-            <span class="focus-item glass-surface"><b>02</b>Campaign Development</span>
-            <span class="focus-item glass-surface"><b>03</b>Project Coordination</span>
-            <span class="focus-item glass-surface"><b>04</b>Creative Execution</span>
+      </section>
+      <section id="mind">
+        <div class="side dream">
+          <h2>Dreaming</h2>
+          <img src="/mini/think.webp" alt="Thinking" />
+          <p>What if we did something a little ridiculous?</p>
+        </div>
+        <div class="side real">
+          <h2>Realist</h2>
+          <img src="/mini/write.webp" alt="Taking notes" />
+          <p>Okay. Who's paying for it?</p>
+        </div>
+        <div class="split glass"><span>↔</span></div>
+        <input
+          type="range"
+          aria-label="Balance dreaming and reality"
+          value="50"
+          min="4"
+          max="96"
+        /><strong
+          >I like asking what if. I like figuring out how even more.</strong
+        >
+      </section>
+      <section class="yellow" id="education">
+        <div>
+          <h2>Still in school.</h2>
+          <div class="idcard glass">
+            <div class="school">
+              <img src="/assets/education/ueh-logo.png" alt="UEH" />University
+              of Economics<br />Ho Chi Minh City
+            </div>
+            <div class="degree">
+              Bachelor's Degree in <strong>E-Commerce</strong>
+            </div>
+            <div class="gpa">GPA <b>3.31</b> / 4.0</div>
+            <small>2024 – Present</small>
+            <img class="reader" src="/mini/read.webp" alt="Mini Quý reading" />
           </div>
-          <button type="button" class="focus-sticker glass-pill pop-sticker" data-pop="LET'S GO!">Make<br/>it happen!</button>
+        </div>
+        <article>
+          <h3>Tiny shelf of glory</h3>
+          <div class="podium">
+            <button class="award">
+              <img src="/props/gold.webp" alt="" /><span
+                >Champion<small
+                  >Heading For The Future<br />Business Management · S6</small
+                ></span
+              >
+            </button>
+            <button class="award">
+              <img src="/props/silver.webp" alt="" /><span
+                >Top 100<small
+                  >Heading For The Future<br />E-Commerce · 2025</small
+                ></span
+              >
+            </button>
+          </div>
+          <em class="note">My parents will want you to see this bit.</em>
         </article>
-      </div>
-    </div>
-  </div>
-  <p class="toolkit-footnote">A work in progress, always learning <span>✳</span></p>
-</section>
-
-<!-- 05. EXPERIENCE (Cinematic Pinned Scene 3: Choose a folder + Asymmetric Stories) -->
-<section aria-labelledby="experience-title" class="experience-section section-pad" id="experience">
-  <div aria-hidden="true" class="pastel-mesh experience-mesh">
-    <span class="mesh-orb orb-exp-mint"></span>
-    <span class="mesh-orb orb-exp-lavender"></span>
-    <span class="mesh-orb orb-exp-peach"></span>
-  </div>
-
-  <div class="section-heading-row experience-heading-row">
-    <div>
-      <h2 class="display-heading experience-story-title kinetic-heading" id="experience-title">
-        <span class="kinetic-line">How I Put</span>
-        <span class="kinetic-line">My Curiosity to Work<span class="accent-dot">?</span></span>
-      </h2>
-      <p class="hand-note">it's time to use skills to make things happen!</p>
-    </div>
-    <div class="experience-intro glass-surface">
-      <p>From student club events to agency client desks, I’ve gravitated toward roles where someone has to connect people, untangle timelines, and turn a rough plan into something people can actually experience.</p>
-    </div>
-  </div>
-
-  <!-- Pinned Scrollytelling Scene 3 -->
-  <div class="experience-directory glass-card glass-refract" aria-label="Quick links to professional experience and selected projects" data-reveal="">
-    <div class="experience-directory-heading">
-      <h3>Choose a folder.<br/><em>Find a story.</em></h3>
-      <p class="hand-note">pick any chapter to jump right in ↓</p>
-    </div>
-    <div class="experience-folder-grid">
-      <article class="experience-folder folder-agency glass-surface glass-interactive">
-        <div class="folder-topline"><span>01</span></div>
-        <div class="folder-graphic glass-pill" aria-hidden="true"><span>→</span></div>
-        <h4>Agency Life</h4>
-        <p>Connecting client briefs, design teams, and live Nestlé deliverables.</p>
-        <a href="#bigcamp" data-cursor="JUMP">BigCamp · Account Intern <b>→</b></a>
-      </article>
-      <article class="experience-folder folder-events glass-surface glass-interactive">
-        <div class="folder-topline"><span>02</span></div>
-        <div class="folder-graphic glass-pill" aria-hidden="true"><span>✳</span></div>
-        <h4>Making Big Days Happen</h4>
-        <p>Leading event teams at Margroup from prep to stage lights.</p>
-        <a href="#cmo-2026" data-cursor="JUMP">CMO Think And Action 2026 <b>→</b></a>
-        <a href="#kpsnd-2025" data-cursor="JUMP">Kham Pha Su Nang Dong 2025 <b>→</b></a>
-        <a href="#cmo-2025" data-cursor="JUMP">CMO Think And Action 2025 <b>→</b></a>
-      </article>
-      <article class="experience-folder folder-projects glass-surface glass-interactive">
-        <div class="folder-topline"><span>03</span></div>
-        <div class="folder-graphic glass-pill" aria-hidden="true"><span>✦</span></div>
-        <h4>Ideas to Market</h4>
-        <p>Research, consumer insights, and GTM proposals built from scratch.</p>
-        <a href="#project-koko-krunch" data-cursor="JUMP">Koko Krunch Strawberry <b>→</b></a>
-        <a href="#project-huda" data-cursor="JUMP">HUDA Ice Twist <b>→</b></a>
-        <a href="#project-scentie" data-cursor="JUMP">SCENTIE <b>→</b></a>
-        <a href="#project-babe" data-cursor="JUMP">Laboratorios BABÉ <b>→</b></a>
-      </article>
-    </div>
-  </div>
-
-  <!-- AGENCY EXPERIENCE (Asymmetric Split Hero + Side-by-side Campaign Collage) -->
-  <article class="experience-entry agency-entry has-org-logo glass-card glass-refract" id="bigcamp" data-reveal="">
-    <div class="entry-split-top">
-      <div class="entry-intro-block has-org-logo">
-        <span class="entry-category glass-pill">Agency Experience</span>
-        <img class="entry-org-logo entry-org-logo-bigcamp" src="%BASE_URL%assets/brands/bigcamp-logo.png" alt="BigCamp Creative Agency logo" loading="lazy"/>
-        <h3>BigCamp<br/><em>Creative Agency.</em></h3>
-        <div class="entry-meta"><span>SEP 2026 – DEC 2026</span><b class="glass-pill">Account Intern</b></div>
-        <p class="entry-summary">On the Nestlé account, I translated client feedback into clear creative briefs and kept MILO Sandwich, OREO, and Nestlé NAN deliverables moving smoothly between client and design.</p>
-        <div class="entry-actions-row">
-          <button class="story-open-btn glass-pill glass-interactive magnetic-btn" data-open-story="bigcamp" data-cursor="READ" type="button">
-            <span>Read full role &amp; takeaways</span><strong>→</strong>
+      </section>
+      <section id="toolkit">
+        <div class="journey">
+          <div class="mapTitle">What's in my bag?</div>
+          <div class="map">
+            <div class="stop">
+              <img src="/props/bag.webp" alt="Blue backpack" />
+              <article>
+                <em>01 / Research</em>
+                <h2>Find the why.</h2>
+                <p>
+                  I dig into the category and listen for the gap between what
+                  people want and what they actually do.
+                </p>
+              </article>
+            </div>
+            <div class="stop">
+              <img src="/props/plan.webp" alt="Checklist" />
+              <article>
+                <em>02 / Strategy</em>
+                <h2>Write the brief.</h2>
+                <p>
+                  I turn the insight into a message, then map out the campaign
+                  and what each team needs to make.
+                </p>
+              </article>
+            </div>
+            <div class="stop">
+              <img src="/props/shout.webp" alt="Megaphone" />
+              <article>
+                <em>03 / Execution</em>
+                <h2>Make it happen.</h2>
+                <p>
+                  I line up people and deadlines, check risks and keep the show
+                  moving when plans change.
+                </p>
+              </article>
+            </div>
+          </div>
+          <div class="route">
+            <button>Research</button><button>Strategy</button
+            ><button>Execution</button>
+          </div>
+          <div class="dock glass" aria-label="My tools"></div>
+        </div>
+      </section>
+      <section id="experience" class="orange">
+        <div class="pair">
+          <div>
+            <h2>The client has a few small changes.</h2>
+            <em class="note">A few.</em>
+          </div>
+          <button class="deadline">
+            <img src="/mini/fire.webp" alt="Start deadline mode" />
           </button>
         </div>
-      </div>
-
-      <div class="impact-stats agency-impact-stats" aria-label="BigCamp account deliverables and tasks">
-        <div class="impact-stats-heading"><span>The workload in numbers</span><small>Nestlé workstreams</small></div>
-        <div class="impact-stats-grid impact-stats-2x2">
-          <div class="impact-stat impact-stat-blue glass-surface"><strong>7–8</strong><span>Major Deliverables</span><small>MILO Sandwich</small></div>
-          <div class="impact-stat impact-stat-yellow glass-surface"><strong>10–12</strong><span>Supporting Tasks</span><small>MILO Sandwich</small></div>
-          <div class="impact-stat impact-stat-coral glass-surface"><strong>5–6</strong><span>Creative Adaptations</span><small>OREO requests</small></div>
-          <div class="impact-stat impact-stat-lavender glass-surface"><strong>8–10</strong><span>KV Adaptations</span><small>Swiss Camp · NAN</small></div>
+        <h3>BigCamp Creative Agency</h3>
+        <b>Account Intern · Sep – Dec 2026</b>
+        <p>
+          As the account intern, I turned client feedback into design briefs and
+          checked each revision against the brief for MILO Sandwich, OREO Ice
+          Cream and Nestlé NAN.
+        </p>
+        <div class="stats workload">
+          <div><b>7–8</b>MILO major deliverables</div>
+          <div><b>10–12</b>MILO supporting tasks</div>
+          <div><b>5–6</b>OREO adaptations</div>
+          <div><b>8–10</b>NAN key visuals</div>
         </div>
-      </div>
-    </div>
-
-    <div class="agency-story-duo">
-      <section class="agency-campaign-block agency-campaign-milo glass-surface" aria-labelledby="bigcamp-milo-title">
-        <div class="agency-campaign-heading">
-          <span class="agency-campaign-index glass-pill">Campaign 01 · Client Work</span>
-          <h4 id="bigcamp-milo-title">MILO Sandwich <em>&amp; OREO</em></h4>
-          <p>Kept campaign outputs, POSM adaptations, and handoffs on track across two fast-moving snack workstreams.</p>
-        </div>
-        <div class="agency-campaign-carousel carousel" data-carousel aria-label="MILO Sandwich and OREO account work outcomes">
-          <div class="carousel-viewport">
-            <div class="carousel-track">
-              <figure class="carousel-slide agency-slide"><img class="agency-outcome-image" src="%BASE_URL%assets/experience/bigcamp/milo-sandwich/01.webp" alt="MILO Sandwich" loading="lazy" decoding="async" draggable="false"/><figcaption>MILO Sandwich</figcaption></figure>
-              <figure class="carousel-slide agency-slide"><img class="agency-outcome-image" src="%BASE_URL%assets/experience/bigcamp/milo-sandwich/02.webp" alt="MILO Sandwich - photobooth concept" loading="lazy" decoding="async" draggable="false"/><figcaption>MILO Sandwich - Photobooth concept</figcaption></figure>
-              <figure class="carousel-slide agency-slide"><img class="agency-outcome-image" src="%BASE_URL%assets/experience/bigcamp/milo-sandwich/03.webp" alt="MILO Sandwich - gift box" loading="lazy" decoding="async" draggable="false"/><figcaption>MILO Sandwich - Gift box</figcaption></figure>
-              <figure class="carousel-slide agency-slide"><img class="agency-outcome-image" src="%BASE_URL%assets/experience/bigcamp/milo-sandwich/04.webp" alt="MILO Sandwich - consumer box" loading="lazy" decoding="async" draggable="false"/><figcaption>MILO Sandwich - Consumer box</figcaption></figure>
-              <figure class="carousel-slide agency-slide"><img class="agency-outcome-image" src="%BASE_URL%assets/experience/bigcamp/milo-sandwich/05.webp" alt="MILO Sandwich - branded card set" loading="lazy" decoding="async" draggable="false"/><figcaption>MILO Sandwich - Branded card set</figcaption></figure>
-              <figure class="carousel-slide agency-slide"><img class="agency-outcome-image" src="%BASE_URL%assets/experience/bigcamp/milo-sandwich/06.webp" alt="MILO Sandwich - adapted tent card, standee and wobbler" loading="lazy" decoding="async" draggable="false"/><figcaption>MILO Sandwich - Adapted tent card, standee and wobbler</figcaption></figure>
-              <figure class="carousel-slide agency-slide"><img class="agency-outcome-image" src="%BASE_URL%assets/experience/bigcamp/milo-sandwich/07.webp" alt="MILO Sandwich - video motion" loading="lazy" decoding="async" draggable="false"/><figcaption>MILO Sandwich - Video motion</figcaption></figure>
-              <figure class="carousel-slide agency-slide"><img class="agency-outcome-image" src="%BASE_URL%assets/experience/bigcamp/milo-sandwich/08.webp" alt="OREO Ice Cream - adapted table tent and wobbler" loading="lazy" decoding="async" draggable="false"/><figcaption>OREO Ice Cream - Adapted table tent and wobbler</figcaption></figure>
-              <figure class="carousel-slide agency-slide"><img class="agency-outcome-image" src="%BASE_URL%assets/experience/bigcamp/milo-sandwich/09.webp" alt="OREO Ice Cream - adapted decal and product display" loading="lazy" decoding="async" draggable="false"/><figcaption>OREO Ice Cream - Adapted decal and product display</figcaption></figure>
-            </div>
-          </div>
-          <div class="carousel-controls">
-            <span class="carousel-count">01 / 09</span>
-            <div class="carousel-dots"></div>
-            <div class="carousel-arrows">
-              <button aria-label="Previous MILO Sandwich and OREO slide" class="carousel-prev glass-pill" type="button">←</button>
-              <button aria-label="Next MILO Sandwich and OREO slide" class="carousel-next glass-pill" type="button">→</button>
-            </div>
-          </div>
-        </div>
+        <div id="agency"></div>
       </section>
-
-      <section class="agency-campaign-block agency-campaign-nan glass-surface" aria-labelledby="bigcamp-swiss-title">
-        <div class="agency-campaign-heading">
-          <span class="agency-campaign-index glass-pill">Campaign 02 · Client Work</span>
-          <h4 id="bigcamp-swiss-title">Swiss Camp <em>· Nestlé NAN</em></h4>
-          <p>Turned client requests into crisp adaptation briefs and followed each visual through QC and final delivery.</p>
-        </div>
-        <div class="agency-campaign-carousel carousel" data-carousel aria-label="Swiss Camp Nestle NAN campaign outcomes">
-          <div class="carousel-viewport">
-            <div class="carousel-track">
-              <figure class="carousel-slide agency-slide"><img class="agency-outcome-image" src="%BASE_URL%assets/experience/bigcamp/swiss-camp/01.webp" alt="Swiss Camp - Nestlé NAN product visual" loading="lazy" decoding="async" draggable="false"/><figcaption>Swiss Camp - Nestlé NAN product visual</figcaption></figure>
-              <figure class="carousel-slide agency-slide"><img class="agency-outcome-image" src="%BASE_URL%assets/experience/bigcamp/swiss-camp/02.webp" alt="Swiss Camp - social post adaptations" loading="lazy" decoding="async" draggable="false"/><figcaption>Swiss Camp - Social post adaptations</figcaption></figure>
-              <figure class="carousel-slide agency-slide"><img class="agency-outcome-image" src="%BASE_URL%assets/experience/bigcamp/swiss-camp/03.webp" alt="Swiss Camp - product adaptation" loading="lazy" decoding="async" draggable="false"/><figcaption>Swiss Camp - Product adaptation</figcaption></figure>
-              <figure class="carousel-slide agency-slide"><img class="agency-outcome-image" src="%BASE_URL%assets/experience/bigcamp/swiss-camp/04.webp" alt="Swiss Camp - key visual" loading="lazy" decoding="async" draggable="false"/><figcaption>Swiss Camp - Key visual</figcaption></figure>
-              <figure class="carousel-slide agency-slide"><img class="agency-outcome-image" src="%BASE_URL%assets/experience/bigcamp/swiss-camp/05.webp" alt="Swiss Camp - central door, first layout" loading="lazy" decoding="async" draggable="false"/><figcaption>Swiss Camp - Central door, first layout</figcaption></figure>
-              <figure class="carousel-slide agency-slide"><img class="agency-outcome-image" src="%BASE_URL%assets/experience/bigcamp/swiss-camp/06.webp" alt="Swiss Camp - central door, second layout" loading="lazy" decoding="async" draggable="false"/><figcaption>Swiss Camp - Central door, second layout</figcaption></figure>
-            </div>
-          </div>
-          <div class="carousel-controls">
-            <span class="carousel-count">01 / 06</span>
-            <div class="carousel-dots"></div>
-            <div class="carousel-arrows">
-              <button aria-label="Previous Swiss Camp slide" class="carousel-prev glass-pill" type="button">←</button>
-              <button aria-label="Next Swiss Camp slide" class="carousel-next glass-pill" type="button">→</button>
-            </div>
-          </div>
-        </div>
+      <section id="events">
+        <h2>Backstage<br />at <span>Margroup</span></h2>
+        <em class="note">Usually with a timeline and somewhere else to be.</em>
+        <div id="tickets"></div>
       </section>
-    </div>
-  </article>
-
-  <div class="margroup-bridge glass-surface" data-reveal="">
-    <div class="margroup-bridge-heading">
-      <span class="entry-category glass-pill">Student Organization · Margroup</span>
-      <h3>Growing Through <em>Margroup.</em></h3>
-      <p class="hand-note">bigger responsibilities, same curiosity!</p>
-    </div>
-    <p>From assisting my first competition to leading 30+ teammates as Event Manager, Margroup taught me how planning, communication, and calm coordination turn ambitious ideas into live experiences.</p>
-  </div>
-
-  <!-- CMO 2026 (Split Gallery Left + Story/KPI Right) -->
-  <article class="experience-entry event-entry event-cmo26 has-org-logo glass-card glass-refract" id="cmo-2026" data-reveal="">
-    <div class="event-editorial-split">
-      <div class="event-split-info">
-        <div class="entry-intro-block has-org-logo">
-          <span class="entry-category glass-pill">Margroup · 2026</span>
-          <img class="entry-org-logo entry-org-logo-margroup" src="%BASE_URL%assets/brands/margroup-logo.png" alt="Margroup logo" loading="lazy"/>
-          <h3>CMO Think<br/>And Action <em>2026.</em></h3>
-          <div class="entry-meta"><b class="glass-pill">Event Manager</b></div>
-          <p class="entry-summary">Led event operations for one of Southern Vietnam’s largest student marketing competitions — aligning 34 team members, speakers, and milestones from kickoff to finale.</p>
-        </div>
-
-        <div class="impact-stats-grid impact-stats-2x2">
-          <div class="impact-stat impact-stat-blue glass-surface"><strong>34</strong><span>Team Members</span><small>Led across execution</small></div>
-          <div class="impact-stat impact-stat-yellow glass-surface"><strong>4,000+</strong><span>People Reached</span><small>Digital &amp; offline</small></div>
-          <div class="impact-stat impact-stat-lavender glass-surface"><strong>1,700+</strong><span>Attendees</span><small>Total attendance</small></div>
-          <div class="impact-stat impact-stat-coral glass-surface"><strong>80%</strong><span>Satisfaction</span><small>Reported rate</small></div>
-        </div>
-
-        <div class="entry-actions-row">
-          <button class="story-open-btn glass-pill glass-interactive magnetic-btn" data-open-story="cmo-2026" data-cursor="READ" type="button"><span>Read full story &amp; impact</span><strong>→</strong></button>
-          <a class="sheet-works-link glass-pill" href="https://docs.google.com/spreadsheets/d/1UfaYpui0r91pqgRN8P0khYpd63zKCsvDN4zvLtF4L9I/edit?gid=1902445639#gid=1902445639" target="_blank" rel="noopener noreferrer"><span aria-hidden="true">▦</span><span>Planning sheet</span><span aria-hidden="true">↗</span></a>
+      <div id="works">
+        <div class="cinema">
+          <div class="desk dark">
+            <div class="pitch">
+              <h2>I have a few questions.</h2>
+              <em class="note">Four of them turned into these projects.</em>
+            </div>
+            <div class="computer">
+              <div class="chassis">
+                <div class="lid">
+                  <div class="screen">
+                    <div class="finder">
+                      <strong
+                        ><svg viewBox="0 0 24 24" aria-hidden="true">
+                          <path
+                            fill="currentColor"
+                            d="m12 1 3.25 7.1 7.75.9-5.75 5.35L19 22l-7-3.97L5 22l1.75-7.65L1 9l7.75-.9Z"
+                          />
+                        </svg>
+                        qOS</strong
+                      ><span>03:07 AM</span>
+                    </div>
+                    <button
+                      id="ideas"
+                      aria-label="Open project index"
+                      aria-haspopup="dialog"
+                    >
+                      <span class="folder"></span>FINAL_final_v27
+                    </button>
+                    <div class="files"></div>
+                  </div>
+                </div>
+                <div class="keys" aria-hidden="true">
+                  <div class="keybed"></div>
+                  <div class="trackpad"></div>
+                </div>
+              </div>
+            </div>
+            <div class="hint">Scroll to open ↓</div>
+          </div>
+          <div id="cases"></div>
         </div>
       </div>
-
-      <div class="event-split-media">
-        <div aria-label="CMO Think And Action 2026 journey photos" class="journey-gallery carousel glass-surface" data-carousel="">
-          <div class="carousel-viewport"><div class="carousel-track">
-            <figure class="carousel-slide"><img alt="CMO Think And Action 2026 preparation moment" loading="lazy" src="%BASE_URL%assets/experience/journey/cmo-2026/01.webp"/><figcaption>Planning mode: on</figcaption></figure>
-            <figure class="carousel-slide"><img alt="CMO Think And Action 2026 event memory" loading="lazy" src="%BASE_URL%assets/experience/journey/cmo-2026/02.webp"/><figcaption>One of the event-day moments</figcaption></figure>
-            <figure class="carousel-slide"><img alt="CMO Think And Action 2026 team moment" loading="lazy" src="%BASE_URL%assets/experience/journey/cmo-2026/03.webp"/><figcaption>Teamwork behind the scenes</figcaption></figure>
-            <figure class="carousel-slide"><img alt="CMO Think And Action 2026 event manager portrait" loading="lazy" src="%BASE_URL%assets/experience/journey/cmo-2026/04.webp"/><figcaption>The person keeping things moving</figcaption></figure>
-            <figure class="carousel-slide"><img alt="CMO Think And Action 2026 group memory" loading="lazy" src="%BASE_URL%assets/experience/journey/cmo-2026/05.webp"/><figcaption>A memory worth keeping</figcaption></figure>
-            <figure class="carousel-slide"><img alt="CMO Think And Action 2026 event photo" loading="lazy" src="%BASE_URL%assets/experience/journey/cmo-2026/06.webp"/><figcaption>Made possible by a whole team</figcaption></figure>
-          </div></div>
-          <div class="carousel-controls"><span class="carousel-count">01 / 06</span><div class="carousel-dots"></div><div class="carousel-arrows"><button aria-label="Previous photo" class="carousel-prev glass-pill">←</button><button aria-label="Next photo" class="carousel-next glass-pill">→</button></div></div>
-        </div>
-        <button aria-label="Take a peek at the outcomes" class="deck-open-btn deck-open-btn-redesigned glass-ticket glass-refract glass-interactive" data-open-deck="outcome-cmo-2026" data-cursor="SLIDES" type="button">
-          <span class="deck-button-icon">✳</span>
-          <span><b>Take a peek at the outcomes</b><small>Open event outcome &amp; personal design slides</small></span>
-          <strong>→</strong>
+      <section id="last" class="pair">
+        <button id="coffee">
+          <img src="/mini/coffee.webp" alt="Try an extra coffee" />
         </button>
-      </div>
-    </div>
-  </article>
-
-  <!-- KPSND 2025 (Mirrored Split: Media Left + Info Right) -->
-  <article class="experience-entry event-entry event-kpsnd has-org-logo glass-card glass-refract" id="kpsnd-2025" data-reveal="">
-    <div class="event-editorial-split event-split-reverse">
-      <div class="event-split-info">
-        <div class="entry-intro-block has-org-logo">
-          <span class="entry-category glass-pill">Margroup · 2025</span>
-          <img class="entry-org-logo entry-org-logo-margroup" src="%BASE_URL%assets/brands/margroup-logo.png" alt="Margroup logo" loading="lazy"/>
-          <h3>KHAM PHA SU<br/>NANG DONG <em>2025.</em></h3>
-          <div class="entry-meta"><b class="glass-pill">Event Manager</b></div>
-          <p class="entry-summary">Shaped the programme timeline and led 29 teammates to turn UEH’s freshman orientation into a high-energy welcome — growing attendance by ~70% year-over-year.</p>
+        <article>
+          <h2>Still dreaming.<br />Still figuring things out.</h2>
+          <p>
+            I don't have every answer yet. That's probably why I like planning
+            so much. There's always another question worth asking.
+          </p>
+          <em class="note">And usually another coffee.</em>
+        </article>
+      </section>
+      <section id="contact" class="blue">
+        <h2>So... what are<br />we working on?</h2>
+        <p>Let’s talk about strategic planning roles in Saigon.</p>
+        <div class="actions">
+          <a class="glass pill" href="mailto:tanquy.work@gmail.com"
+            >tanquy.work@gmail.com</a
+          ><button class="pill" id="copy">Copy email</button>
         </div>
-
-        <div class="impact-stats-grid impact-stats-three">
-          <div class="impact-stat impact-stat-blue glass-surface"><strong>29</strong><span>Team Members</span><small>Planning &amp; execution</small></div>
-          <div class="impact-stat impact-stat-yellow glass-surface"><strong>1,700+</strong><span>Participants</span><small>Incoming freshmen</small></div>
-          <div class="impact-stat impact-stat-coral glass-surface"><strong>~70%</strong><span>Growth YoY</span><small>Attendance jump</small></div>
-        </div>
-
-        <div class="entry-actions-row">
-          <button class="story-open-btn glass-pill glass-interactive magnetic-btn" data-open-story="kpsnd-2025" data-cursor="READ" type="button"><span>Read full story &amp; impact</span><strong>→</strong></button>
-          <a class="sheet-works-link glass-pill" href="https://docs.google.com/spreadsheets/d/1keqtDi9NzJTxGb4rM97zdAmOLDZ60oolMaOxGgMtjXI/edit?gid=1181136510#gid=1181136510" target="_blank" rel="noopener noreferrer"><span aria-hidden="true">▦</span><span>Planning sheet</span><span aria-hidden="true">↗</span></a>
-        </div>
-      </div>
-
-      <div class="event-split-media">
-        <div aria-label="Kham Pha Su Nang Dong 2025 journey photos" class="journey-gallery carousel glass-surface" data-carousel="">
-          <div class="carousel-viewport"><div class="carousel-track">
-            <figure class="carousel-slide"><img alt="Kham Pha Su Nang Dong 2025 event portrait" loading="lazy" src="%BASE_URL%assets/experience/journey/kpsnd-2025/01.webp"/><figcaption>Getting ready for the day</figcaption></figure>
-            <figure class="carousel-slide"><img alt="Kham Pha Su Nang Dong 2025 planning meeting" loading="lazy" src="%BASE_URL%assets/experience/journey/kpsnd-2025/02.webp"/><figcaption>Planning with the team</figcaption></figure>
-            <figure class="carousel-slide"><img alt="Kham Pha Su Nang Dong 2025 team moment" loading="lazy" src="%BASE_URL%assets/experience/journey/kpsnd-2025/03.webp"/><figcaption>All the little things behind the scenes</figcaption></figure>
-            <figure class="carousel-slide"><img alt="Kham Pha Su Nang Dong 2025 event group photo" loading="lazy" src="%BASE_URL%assets/experience/journey/kpsnd-2025/04.webp"/><figcaption>The people who made it happen</figcaption></figure>
-          </div></div>
-          <div class="carousel-controls"><span class="carousel-count">01 / 04</span><div class="carousel-dots"></div><div class="carousel-arrows"><button aria-label="Previous photo" class="carousel-prev glass-pill">←</button><button aria-label="Next photo" class="carousel-next glass-pill">→</button></div></div>
-        </div>
-        <button aria-label="Take a peek at the outcomes" class="deck-open-btn deck-open-btn-redesigned glass-ticket glass-refract glass-interactive" data-open-deck="outcome-kpsnd-2025" data-cursor="SLIDES" type="button">
-          <span class="deck-button-icon">✳</span>
-          <span><b>Take a peek at the outcomes</b><small>Open event outcome &amp; personal design slides</small></span>
-          <strong>→</strong>
-        </button>
-      </div>
-    </div>
-  </article>
-
-  <!-- CMO 2025 -->
-  <article class="experience-entry event-entry event-cmo25 has-org-logo glass-card glass-refract" id="cmo-2025" data-reveal="">
-    <div class="event-editorial-split">
-      <div class="event-split-info">
-        <div class="entry-intro-block has-org-logo">
-          <span class="entry-category glass-pill">Margroup · 2025</span>
-          <img class="entry-org-logo entry-org-logo-margroup" src="%BASE_URL%assets/brands/margroup-logo.png" alt="Margroup logo" loading="lazy"/>
-          <h3>CMO Think<br/>And Action <em>2025.</em></h3>
-          <div class="entry-meta"><b class="glass-pill">Event Manager Assistant</b></div>
-          <p class="entry-summary">My first big competition backstage: led a 6-person logistics subteam, crafted attendee gifts, and helped run registration and Gala Night for 990+ guests.</p>
-        </div>
-
-        <div class="impact-stats-grid impact-stats-three">
-          <div class="impact-stat impact-stat-blue glass-surface"><strong>6</strong><span>Team Members</span><small>Logistics subteam</small></div>
-          <div class="impact-stat impact-stat-yellow glass-surface"><strong>3,000+</strong><span>Registrations</span><small>Competition reach</small></div>
-          <div class="impact-stat impact-stat-lavender glass-surface"><strong>990+</strong><span>Gala Attendees</span><small>Final night guests</small></div>
-        </div>
-
-        <div class="entry-actions-row">
-          <button class="story-open-btn glass-pill glass-interactive magnetic-btn" data-open-story="cmo-2025" data-cursor="READ" type="button"><span>Read full story &amp; impact</span><strong>→</strong></button>
-          <a class="sheet-works-link glass-pill" href="https://docs.google.com/spreadsheets/d/1HHYAx9wk_Ouy6zuppcfxCGtOOnYK8Sb0AsyxfYV3Aas/edit?gid=1376112354#gid=1376112354" target="_blank" rel="noopener noreferrer"><span aria-hidden="true">▦</span><span>Planning sheet</span><span aria-hidden="true">↗</span></a>
-        </div>
-      </div>
-
-      <div class="event-split-media">
-        <div aria-label="CMO Think And Action 2025 journey photos" class="journey-gallery carousel glass-surface" data-carousel="">
-          <div class="carousel-viewport"><div class="carousel-track">
-            <figure class="carousel-slide"><img alt="CMO Think And Action 2025 event portrait" loading="lazy" src="%BASE_URL%assets/experience/journey/cmo-2025/01.webp"/><figcaption>My first CMO chapter</figcaption></figure>
-            <figure class="carousel-slide"><img alt="CMO Think And Action 2025 event preparation" loading="lazy" src="%BASE_URL%assets/experience/journey/cmo-2025/02.webp"/><figcaption>Prep work is real work</figcaption></figure>
-            <figure class="carousel-slide"><img alt="CMO Think And Action 2025 team moment" loading="lazy" src="%BASE_URL%assets/experience/journey/cmo-2025/03.webp"/><figcaption>Subteam moments</figcaption></figure>
-            <figure class="carousel-slide"><img alt="CMO Think And Action 2025 event poster" loading="lazy" src="%BASE_URL%assets/experience/journey/cmo-2025/04.webp"/><figcaption>A little piece of the journey</figcaption></figure>
-          </div></div>
-          <div class="carousel-controls"><span class="carousel-count">01 / 04</span><div class="carousel-dots"></div><div class="carousel-arrows"><button aria-label="Previous photo" class="carousel-prev glass-pill">←</button><button aria-label="Next photo" class="carousel-next glass-pill">→</button></div></div>
-        </div>
-        <button aria-label="Take a peek at the outcomes" class="deck-open-btn deck-open-btn-redesigned glass-ticket glass-refract glass-interactive" data-open-deck="outcome-cmo-2025" data-cursor="SLIDES" type="button">
-          <span class="deck-button-icon">✳</span>
-          <span><b>Take a peek at the outcomes</b><small>Open event outcome &amp; personal design slides</small></span>
-          <strong>→</strong>
-        </button>
-      </div>
-    </div>
-  </article>
-</section>
-
-<!-- Kinetic Marquee Ribbon 2 -->
-<div aria-hidden="true" class="kinetic-marquee kinetic-marquee-alt glass-surface">
-  <div class="marquee-track">
-    <span>KOKO KRUNCH STRAWBERRY ✦ HUDA ICE TWIST ✳ SCENTIE MOOD STORE 〰 BABÉ STOP AKN ✦</span>
-    <span>KOKO KRUNCH STRAWBERRY ✦ HUDA ICE TWIST ✳ SCENTIE MOOD STORE 〰 BABÉ STOP AKN ✦</span>
-  </div>
-</div>
-
-<!-- 06. FEATURED PROJECTS (Alternating Editorial Bento Showcase) -->
-<section aria-labelledby="works-title" class="works-section section-pad" id="works">
-  <div aria-hidden="true" class="pastel-mesh works-mesh">
-    <span class="mesh-orb orb-works-sky"></span>
-    <span class="mesh-orb orb-works-coral"></span>
-    <span class="mesh-orb orb-works-butter"></span>
-  </div>
-  <div class="section-heading-row works-heading-row">
-    <div>
-      <h2 class="display-heading kinetic-heading" id="works-title">
-        <span class="kinetic-line">Things I've</span>
-        <span class="kinetic-line">Brought to Life<span class="coral-period">.</span></span>
-      </h2>
-      <p class="hand-note">a little thinking, a lot of making!</p>
-    </div>
-    <p class="works-intro glass-surface">Four marketing and e-commerce proposals where research turns into positioning, big ideas, and launch plans.</p>
-  </div>
-
-  <!-- 01 KOKO KRUNCH -->
-  <article class="project-entry project-koko glass-card glass-refract" id="project-koko-krunch" data-reveal="">
-    <div class="project-number-sticker glass-pill" data-parallax="0.08">01</div>
-    <div class="project-showcase-grid">
-      <div class="project-info-col">
-        <span class="project-kind glass-pill">Heading For The Future · Business Management</span>
-        <h3>Koko Krunch<br/><em>Strawberry.</em></h3>
-        <p class="project-hand-note hand-note">a plan with a lot of moving parts!</p>
-        <p class="project-summary">Built a 5-function go-to-market roadmap for Koko Krunch Strawberry in Vietnam — linking consumer insight to rapid trial inside a VND 3B budget.</p>
-        <div class="project-meta-editorial">
-          <div class="project-meta-item glass-surface"><span>Brand</span><b>Koko Krunch · Nestlé</b></div>
-          <div class="project-meta-item glass-surface"><span>Role</span><b>Team Leader</b></div>
-          <div class="project-meta-item glass-surface"><span>Launch</span><b>Jan 2027 (Planned)</b></div>
-          <div class="project-meta-item glass-surface"><span>Budget</span><b>VND 3 billion</b></div>
-        </div>
-        <div class="project-actions-row">
-          <button class="story-open-btn glass-pill glass-interactive magnetic-btn" data-open-story="project-koko" data-cursor="CASE" type="button"><span>Read case breakdown</span><strong>→</strong></button>
-        </div>
-      </div>
-      <div class="project-media-col">
-        <div aria-label="Koko Krunch selected proposal slides" class="project-preview-gallery carousel glass-surface" data-carousel="">
-          <div class="carousel-viewport"><div class="carousel-track">
-            <figure class="carousel-slide"><img alt="Koko Krunch Strawberry launch strategy cover" loading="lazy" src="%BASE_URL%assets/projects/decks/koko-krunch/01.webp"/><figcaption>Launch proposal cover</figcaption></figure>
-            <figure class="carousel-slide"><img alt="Koko Krunch executive summary" loading="lazy" src="%BASE_URL%assets/projects/decks/koko-krunch/02.webp"/><figcaption>Executive summary</figcaption></figure>
-          </div></div>
-          <div class="carousel-controls"><span class="carousel-count">01 / 02</span><div class="carousel-dots"></div><div class="carousel-arrows"><button aria-label="Previous preview slide" class="carousel-prev glass-pill">←</button><button aria-label="Next preview slide" class="carousel-next glass-pill">→</button></div></div>
-        </div>
-        <button aria-label="Explore the full Koko Krunch deck" class="deck-open-btn deck-open-btn-redesigned glass-ticket glass-refract glass-interactive" data-open-deck="project-koko" data-cursor="32 SLIDES" type="button">
-          <span class="deck-button-icon">✳</span><span><b>Explore the full Koko Krunch deck</b><small>32 slides · Open presentation viewer</small></span><strong>→</strong>
-        </button>
-      </div>
-    </div>
-  </article>
-
-  <!-- 02 HUDA -->
-  <article class="project-entry project-huda glass-card glass-refract" id="project-huda" data-reveal="">
-    <div class="project-number-sticker glass-pill" data-parallax="0.08">02</div>
-    <div class="project-showcase-grid project-showcase-reverse">
-      <div class="project-info-col">
-        <span class="project-kind glass-pill">Heading For The Future · Business Management</span>
-        <h3>Huda<br/><em>Ice Twist.</em></h3>
-        <p class="project-hand-note hand-note">a fresh twist on the familiar!</p>
-        <p class="project-summary">Designed a VND 40B launch proposal for Huda Ice Twist focused on lowering price hesitation and driving first-sip trial among 18–30 Lager drinkers.</p>
-        <div class="project-meta-editorial">
-          <div class="project-meta-item glass-surface"><span>Brand</span><b>Huda</b></div>
-          <div class="project-meta-item glass-surface"><span>Role</span><b>Team Leader</b></div>
-          <div class="project-meta-item glass-surface"><span>Target</span><b>Lager drinkers (18–30)</b></div>
-          <div class="project-meta-item glass-surface"><span>Budget</span><b>VND 40 billion</b></div>
-        </div>
-        <div class="project-actions-row">
-          <button class="story-open-btn glass-pill glass-interactive magnetic-btn" data-open-story="project-huda" data-cursor="CASE" type="button"><span>Read case breakdown</span><strong>→</strong></button>
-        </div>
-      </div>
-      <div class="project-media-col">
-        <div aria-label="Huda Ice Twist selected proposal slides" class="project-preview-gallery carousel glass-surface" data-carousel="">
-          <div class="carousel-viewport"><div class="carousel-track">
-            <figure class="carousel-slide"><img alt="Huda Ice Twist launch campaign cover" loading="lazy" src="%BASE_URL%assets/projects/decks/huda-ice-twist/01.webp"/><figcaption>Launch campaign proposal</figcaption></figure>
-            <figure class="carousel-slide"><img alt="Huda Ice Twist executive summary" loading="lazy" src="%BASE_URL%assets/projects/decks/huda-ice-twist/02.webp"/><figcaption>Executive summary</figcaption></figure>
-          </div></div>
-          <div class="carousel-controls"><span class="carousel-count">01 / 02</span><div class="carousel-dots"></div><div class="carousel-arrows"><button aria-label="Previous preview slide" class="carousel-prev glass-pill">←</button><button aria-label="Next preview slide" class="carousel-next glass-pill">→</button></div></div>
-        </div>
-        <button aria-label="Explore the full Huda Ice Twist deck" class="deck-open-btn deck-open-btn-redesigned glass-ticket glass-refract glass-interactive" data-open-deck="project-huda" data-cursor="15 SLIDES" type="button">
-          <span class="deck-button-icon">✳</span><span><b>Explore the full Huda Ice Twist deck</b><small>15 slides · Open presentation viewer</small></span><strong>→</strong>
-        </button>
-      </div>
-    </div>
-  </article>
-
-  <!-- 03 SCENTIE -->
-  <article class="project-entry project-scentie glass-card glass-refract" id="project-scentie" data-reveal="">
-    <div class="project-number-sticker glass-pill" data-parallax="0.08">03</div>
-    <div class="project-showcase-grid">
-      <div class="project-info-col">
-        <span class="project-kind glass-pill">E-Commerce · Business &amp; Digital Development</span>
-        <h3>SCENTIE<br/><em>Find your mood.</em></h3>
-        <p class="project-hand-note hand-note">a mood for every little moment!</p>
-        <p class="project-summary">Created a mood-led fragrance brand (Focus, Energy, Calm, Date, Fun) — handling product pricing, financial planning, and front-end web development.</p>
-        <div class="project-meta-editorial">
-          <div class="project-meta-item glass-surface"><span>Project</span><b>E-Commerce Concept</b></div>
-          <div class="project-meta-item glass-surface"><span>Focus</span><b>Mood-led online store</b></div>
-          <div class="project-meta-item glass-surface"><span>Scope</span><b>Planning + Web Dev</b></div>
-          <div class="project-meta-item glass-surface"><span>Format</span><b>Academic team project</b></div>
-        </div>
-        <div class="project-actions-row">
-          <button class="story-open-btn glass-pill glass-interactive magnetic-btn" data-open-story="project-scentie" data-cursor="CASE" type="button"><span>Read case breakdown</span><strong>→</strong></button>
-        </div>
-      </div>
-      <div class="project-media-col">
-        <div aria-label="SCENTIE selected proposal slides" class="project-preview-gallery carousel glass-surface" data-carousel="">
-          <div class="carousel-viewport"><div class="carousel-track">
-            <figure class="carousel-slide"><img alt="SCENTIE project cover" loading="lazy" src="%BASE_URL%assets/projects/decks/scentie-ecommerce/01.webp"/><figcaption>Project overview</figcaption></figure>
-            <figure class="carousel-slide"><img alt="SCENTIE mood-led product architecture" loading="lazy" src="%BASE_URL%assets/projects/decks/scentie-ecommerce/06.webp"/><figcaption>Mood-led product concept</figcaption></figure>
-          </div></div>
-          <div class="carousel-controls"><span class="carousel-count">01 / 02</span><div class="carousel-dots"></div><div class="carousel-arrows"><button aria-label="Previous preview slide" class="carousel-prev glass-pill">←</button><button aria-label="Next preview slide" class="carousel-next glass-pill">→</button></div></div>
-        </div>
-        <button aria-label="Explore the full SCENTIE deck" class="deck-open-btn deck-open-btn-redesigned glass-ticket glass-refract glass-interactive" data-open-deck="project-scentie" data-cursor="24 SLIDES" type="button">
-          <span class="deck-button-icon">✳</span><span><b>Explore the full SCENTIE deck</b><small>24 slides · Open presentation viewer</small></span><strong>→</strong>
-        </button>
-      </div>
-    </div>
-  </article>
-
-  <!-- 04 BABE -->
-  <article class="project-entry project-babe glass-card glass-refract" id="project-babe" data-reveal="">
-    <div class="project-number-sticker glass-pill" data-parallax="0.08">04</div>
-    <div class="project-showcase-grid project-showcase-reverse">
-      <div class="project-info-col">
-        <span class="project-kind glass-pill">Digital Creatory 2026 · IMC Planning</span>
-        <h3>Digital<br/><em>Creatory.</em></h3>
-        <p class="project-hand-note hand-note">a little science, a lot of empathy!</p>
-        <p class="project-summary">Built a 3-month IMC campaign for BABÉ’s STOP AKN combo — turning dermo-cosmetic science into relatable acne-care education for 18–25s.</p>
-        <div class="project-meta-editorial">
-          <div class="project-meta-item glass-surface"><span>Brand</span><b>Laboratorios BABÉ</b></div>
-          <div class="project-meta-item glass-surface"><span>Role</span><b>Team ECOMMark</b></div>
-          <div class="project-meta-item glass-surface"><span>Campaign</span><b>Apr – Jun 2026</b></div>
-          <div class="project-meta-item glass-surface"><span>Budget</span><b>VND 3 billion</b></div>
-        </div>
-        <div class="project-actions-row">
-          <button class="story-open-btn glass-pill glass-interactive magnetic-btn" data-open-story="project-babe" data-cursor="CASE" type="button"><span>Read case breakdown</span><strong>→</strong></button>
-        </div>
-      </div>
-      <div class="project-media-col">
-        <div aria-label="BABÉ selected proposal slides" class="project-preview-gallery carousel glass-surface" data-carousel="">
-          <div class="carousel-viewport"><div class="carousel-track">
-            <figure class="carousel-slide"><img alt="Digital Creatory BABÉ cover" loading="lazy" src="%BASE_URL%assets/projects/decks/babe-digital-creatory/01.webp"/><figcaption>Digital Creatory 2026</figcaption></figure>
-            <figure class="carousel-slide"><img alt="BABÉ insight and campaign strategy" loading="lazy" src="%BASE_URL%assets/projects/decks/babe-digital-creatory/02.webp"/><figcaption>Insight and strategic direction</figcaption></figure>
-          </div></div>
-          <div class="carousel-controls"><span class="carousel-count">01 / 02</span><div class="carousel-dots"></div><div class="carousel-arrows"><button aria-label="Previous preview slide" class="carousel-prev glass-pill">←</button><button aria-label="Next preview slide" class="carousel-next glass-pill">→</button></div></div>
-        </div>
-        <button aria-label="Explore the full BABÉ deck" class="deck-open-btn deck-open-btn-redesigned glass-ticket glass-refract glass-interactive" data-open-deck="project-babe" data-cursor="19 SLIDES" type="button">
-          <span class="deck-button-icon">✳</span><span><b>Explore the full BABÉ deck</b><small>19 slides · Open presentation viewer</small></span><strong>→</strong>
-        </button>
-      </div>
-    </div>
-  </article>
-</section>
-
-<!-- 07. CLOSING (Cinematic Pinned Scene 4) -->
-<section aria-labelledby="closing-title" class="closing-section" id="closing">
-  <div aria-hidden="true" class="pastel-mesh closing-mesh">
-    <span class="mesh-orb orb-close-coral"></span>
-    <span class="mesh-orb orb-close-peach"></span>
-    <span class="mesh-orb orb-close-lavender"></span>
-  </div>
-  <div aria-hidden="true" class="closing-doodles"><span>✳</span><span>✦</span><span>♡</span><span>⌁</span></div>
-  <p class="hand-note">one thing before you go...</p>
-  <h2 class="closing-title" id="closing-title">
-    <span class="closing-line-one">Keep Dreaming.</span>
-    <span class="closing-line-two">Keep Doing.</span>
-  </h2>
-  <div class="closing-copy glass-surface">
-    <p>Every brief, every event, and every side project has sharpened how I think and work. I’m still asking questions, still learning, and ready for the next idea worth building.</p>
-  </div>
-  <button type="button" class="closing-sticker glass-pill pop-sticker" data-pop="NEXT!" data-cursor="POP!">To be<br/>continued!</button>
-</section>
-
-<!-- 08. CONTACT -->
-<section aria-labelledby="contact-title" class="contact-section section-pad" id="contact">
-  <div aria-hidden="true" class="pastel-mesh contact-mesh">
-    <span class="mesh-orb orb-contact-sky"></span>
-    <span class="mesh-orb orb-contact-mint"></span>
-  </div>
-  <div class="contact-grid">
-    <div class="contact-intro-card glass-card glass-refract glass-interactive" data-reveal="">
-      <span aria-hidden="true" class="contact-doodle-star">✳</span>
-      <h2 class="display-heading kinetic-heading" id="contact-title">Let's<br/>Connect<span class="accent-dot">!</span></h2>
-      <p class="hand-note">don't be a stranger :)</p>
-      <p class="contact-blurb">Got an idea, an opportunity, or just want to say hi? Bring your big idea — I'll bring my notebook.</p>
-      <a class="contact-big-cta glass-pill magnetic-btn" href="mailto:tanquy.work@gmail.com?subject=Hello%20Tan%20Quy" data-cursor="EMAIL">Drop me a note <span>→</span></a>
-    </div>
-    <div class="contact-details" data-reveal="">
-      <div class="contact-note-card glass-card glass-refract glass-interactive">
-        <span class="contact-card-pin glass-pill">✳</span>
-        <p class="hand-note">a little note from you would make my day!</p>
-        <a class="contact-row glass-surface" href="mailto:tanquy.work@gmail.com" data-cursor="MAIL"><span>Email</span><b>tanquy.work@gmail.com</b><i>→</i></a>
-        <a class="contact-row glass-surface" href="tel:+84372763813" data-cursor="CALL"><span>Phone</span><b>+84 372 763 813</b><i>→</i></a>
-        <div class="contact-row glass-surface"><span>Based in</span><b>Ho Chi Minh City, Vietnam</b><i>✳</i></div>
-        <a class="contact-row facebook-contact-row glass-surface" href="https://www.facebook.com/tanquy.1101/" target="_blank" rel="noopener noreferrer" data-cursor="FB">
-          <span>Facebook</span>
-          <b><span class="facebook-icon" aria-hidden="true"><svg viewBox="0 0 320 512" focusable="false"><path fill="currentColor" d="M279.14 288l14.22-92.66h-88.91v-60.13c0-25.35 12.42-50.06 52.24-50.06H297V6.26S260.43 0 225.36 0c-73.22 0-121.08 44.38-121.08 124.72v70.62H22.89V288h81.39v224h100.2V288z"/></svg></span>Tấn Quý</b>
-          <i aria-hidden="true">→</i>
-        </a>
-      </div>
-      <p class="contact-footnote hand-note">hope our paths cross soon!</p>
-    </div>
-  </div>
-  <footer class="site-footer glass-surface">
-    <a aria-label="Back to top" class="footer-logo" href="#home"><img src="%BASE_URL%assets/brand/tan-quy-avatar.png" alt="" width="44" height="44" loading="lazy"/></a>
-    <span>Made with curiosity &amp; a little chaos</span>
-    <a href="#home">Back to top →</a>
-  </footer>
-</section>
-</main>
-
-<!-- Progressive Disclosure Story Drawer / Modal -->
-<dialog aria-labelledby="story-modal-title" class="story-modal" id="story-modal">
-  <div class="story-modal-shell glass-card glass-refract">
-    <header class="story-modal-header">
-      <div>
-        <span class="mini-label glass-pill" id="story-modal-kicker">Story</span>
-        <h2 id="story-modal-title">Story title</h2>
-      </div>
-      <button aria-label="Close story" class="deck-modal-close glass-pill" data-close-story="" type="button">Close <span>×</span></button>
-    </header>
-    <div class="story-modal-body" id="story-modal-body"></div>
-  </div>
-</dialog>
-
-<!-- Full-screen slide deck viewer -->
-<dialog aria-labelledby="deck-modal-title" class="deck-modal" id="deck-modal">
-  <div class="deck-modal-shell glass-card glass-refract">
-    <header class="deck-modal-header">
-      <div><span class="mini-label" id="deck-modal-kicker">Project Materials</span><h2 id="deck-modal-title">Project deck</h2></div>
-      <button aria-label="Close slide viewer" class="deck-modal-close glass-pill" data-close-deck="" type="button">Close <span>×</span></button>
-    </header>
-    <div class="deck-viewer">
-      <button aria-label="Previous slide" class="deck-nav deck-prev glass-pill" type="button">←</button>
-      <div class="deck-image-frame glass-surface"><img alt="" id="deck-modal-image" src=""/></div>
-      <button aria-label="Next slide" class="deck-nav deck-next glass-pill" type="button">→</button>
-    </div>
-    <footer class="deck-modal-footer"><span id="deck-modal-count">01 / 01</span><div class="deck-modal-caption" id="deck-modal-caption">Slide 1</div><span class="deck-keyboard-hint">Use ← → to browse</span></footer>
-  </div>
-</dialog>
-
-<script src="/src/main.js" type="module"></script>
-</body>
+        <p>
+          <a href="tel:+84372763813">+84 372 763 813</a> ·
+          <a href="https://www.facebook.com/tanquy.1101/">Facebook</a> · Saigon,
+          VN
+        </p>
+        <a
+          class="profileLink"
+          href="./CV-Vo-Tan-Quy.pdf"
+          download
+          target="_blank"
+          rel="noopener"
+          >Download my CV (PDF)</a
+        >
+        <button id="sleep">
+          <img
+            loading="lazy"
+            src="/mini/sleep.webp"
+            alt="Wake up Mini Quý"
+          /></button
+        ><em class="note">Okay, that's enough internet for today.</em
+        ><a href="#home">Back to top</a>
+      </section>
+    </main>
+    <dialog id="panel">
+      <button id="close" aria-label="Close">×</button>
+      <div id="content"></div>
+    </dialog>
+    <button id="intro" aria-label="Skip intro"></button>
+    <div id="toast" role="status"></div>
+    <div id="cursor"></div>
+    <div id="progress"></div>
+    <script type="module" src="/src/main.js"></script>
+  </body>
 </html>
